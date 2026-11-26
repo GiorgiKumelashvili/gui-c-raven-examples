@@ -291,6 +291,22 @@ void selftest_run(const char* name) {
 			Rid label = Rwidget_find(g_window, getenv("APP_TEST_LABEL"));
 			fprintf(stderr, "[selftest] %s = %s\n", getenv("APP_TEST_LABEL"), label != R_INVALID_ID ? Rlabel_get_text(label) : "(none)");
 		}
+	} else if (strncmp(name, "click:", 6) == 0) {
+		/* APP_TEST=click:150,14 clicks there (logical units; the Go menu of the menu bar on Windows) */
+		float cx = 0.0f, cy = 0.0f;
+		if (sscanf(name + 6, "%f,%f", &cx, &cy) == 2) click_at(cx, cy);
+		pump(0.6);
+	} else if (strncmp(name, "wheel:", 6) == 0) {
+		/* APP_TEST=wheel:-12 turns the wheel 12 notches down over the middle of the page (APP_PAGE) */
+		int notches = atoi(name + 6), i;
+		Rwidget_get_rect(Rwidget_find(g_window, "pages"), &x, &y, &w, &h);
+		Rwindow_inject_mouse_move(g_window, x + w * 0.5f, y + h * 0.5f);
+		pump(0.1);
+		for (i = 0; i < (notches < 0 ? -notches : notches); i++) {
+			Rwindow_inject_mouse_wheel(g_window, 0.0f, notches < 0 ? -1.0f : 1.0f);
+			pump(0.03);
+		}
+		pump(0.8);
 	} else if (strcmp(name, "popover") == 0) {
 		nav_go("custom.popover");
 		pump(0.5);

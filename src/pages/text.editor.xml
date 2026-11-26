@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<Page Name="page.text.editor" Title="Code editor" Subtitle="TextEditor: colors for many languages, proposals while typing, brackets and quotes closed, indentation, line numbers, Cmd + wheel to zoom. Edit freely.">
+<Page Name="page.text.editor" Title="Code editor" Subtitle="@page.editor.subtitle">
 	<Demo Title="C">
 		<TextEditor Language="C" LineNumbers="true" Height="260"><![CDATA[#include <Raven.h>
 

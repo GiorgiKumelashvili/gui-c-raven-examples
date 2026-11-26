@@ -6,7 +6,10 @@
  *   - Finder itself: reveal a file, open a folder,
  *   - notifications of the Notification Center (UNUserNotificationCenter),
  *     with an AppleScript fallback when the app is not an allowed bundle,
- *   - the badge of the Dock icon.
+ *   - the badge of the Dock icon,
+ *   - the life of the app (native_init...): nothing to do on macOS.
+ *
+ * The contract is platform/native.h; Windows implements it in platform/windows/.
  *
  * Everything runs on the main thread, which is Raven's UI thread on macOS;
  * what the system answers on other threads comes back with Rtask_post.
@@ -15,6 +18,7 @@
 #import <AppKit/AppKit.h>
 #import <UniformTypeIdentifiers/UniformTypeIdentifiers.h>
 #import <UserNotifications/UserNotifications.h>
+#include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include "app.h"
@@ -31,6 +35,16 @@ static NSString* ns_string(const char* text) {
 }
 
 /* ---------------------------------------------------------------------------
+ *  Life of the app: AppKit needs nothing more than what Raven does
+ * ------------------------------------------------------------------------- */
+
+void native_init(void) {}
+void native_shutdown(void) {}
+void native_fatal_error(const char* message) { fprintf(stderr, "[app] %s\n", message); }
+/* the shortcuts of main.xml are those of macOS (Super is Command) */
+void native_adapt_shortcuts(Rid widget, const char* source) { (void)widget; (void)source; }
+
+/* ---------------------------------------------------------------------------
  *  Finder panels
  * ------------------------------------------------------------------------- */
 
@@ -43,7 +57,7 @@ static void deliver_paths(NSArray<NSURL*>* urls, NativePathsCallback callback, v
 	Rwake_up();
 }
 
-int native_open_panel(Rid window, const char* kind, NativePathsCallback callback, void* user_data) {
+int native_open_dialog(Rid window, const char* kind, NativePathsCallback callback, void* user_data) {
 	NSWindow* ns_window = ns_window_of(window);
 	NSOpenPanel* panel;
 	if (!ns_window) return R_FALSE;
@@ -81,7 +95,7 @@ int native_open_panel(Rid window, const char* kind, NativePathsCallback callback
 	return R_TRUE;
 }
 
-int native_save_panel(Rid window, const char* file_name, NativePathsCallback callback, void* user_data) {
+int native_save_dialog(Rid window, const char* file_name, NativePathsCallback callback, void* user_data) {
 	NSWindow* ns_window = ns_window_of(window);
 	NSSavePanel* panel;
 	if (!ns_window) return R_FALSE;
@@ -95,7 +109,7 @@ int native_save_panel(Rid window, const char* file_name, NativePathsCallback cal
 	return R_TRUE;
 }
 
-int native_reveal_in_finder(const char* path) {
+int native_reveal_file(const char* path) {
 	NSURL* url;
 	if (!path || !path[0]) return R_FALSE;
 	url = [NSURL fileURLWithPath:ns_string(path)];
@@ -103,8 +117,8 @@ int native_reveal_in_finder(const char* path) {
 	return R_TRUE;
 }
 
-int native_open_in_finder(const char* folder) {
-	NSString* path = [ns_string(folder) stringByExpandingTildeInPath];
+int native_open_known_folder(NativeFolder folder) {
+	NSString* path = [(folder == NATIVE_FOLDER_DOWNLOADS ? @"~/Downloads" : @"~") stringByExpandingTildeInPath];
 	return [[NSWorkspace sharedWorkspace] openURL:[NSURL fileURLWithPath:path isDirectory:YES]] ? R_TRUE : R_FALSE;
 }
 
@@ -223,7 +237,7 @@ int native_notify(const char* title, const char* subtitle, const char* body, int
 	return R_TRUE;
 }
 
-int native_dock_badge(const char* text) {
+int native_set_badge(const char* text) {
 	NSApp.dockTile.badgeLabel = text && text[0] ? ns_string(text) : nil;
 	return R_TRUE;
 }

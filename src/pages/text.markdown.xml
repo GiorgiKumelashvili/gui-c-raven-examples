@@ -16,7 +16,7 @@
 			</HBox>
 		</VBox>
 	</Demo>
-	<Demo Title="Selectable" Note="Selectable=&quot;true&quot;: drag over the text, then Cmd+C.">
+	<Demo Title="Selectable" Note="@page.markdown.select">
 		<Label Selectable="true" Wrap="true" Text="Select this sentence as on a web page and copy it. Raven keeps the selection while the window is laid out again."/>
 	</Demo>
 	<Demo Title="Markdown" Note="Markdown=&quot;true&quot; on a Label.">

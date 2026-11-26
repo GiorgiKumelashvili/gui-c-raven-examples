@@ -84,13 +84,7 @@
 					</HBox>
 					<Separator/>
 					<ScrollBox Slot.Fill="1">
-						<Label Font="monospace" TextSize="12" Wrap="true" Opacity="0.85" Slot.Padding="12,8"><![CDATA[$ cmake --build build
-[1/5] Building C object src/roundlist.c.o
-[2/5] Building C object src/http.c.o
-[3/5] Building OBJC object src/native_macos.m.o
-[4/5] Linking C executable raven_app.app/Contents/MacOS/raven_app
-[5/5] Signing raven_app.app ad hoc
-$ ./run.sh]]></Label>
+						<Label Font="monospace" TextSize="12" Wrap="true" Opacity="0.85" Slot.Padding="12,8" Text="@dock.terminal"/>
 					</ScrollBox>
 				</VBox>
 			</Border>

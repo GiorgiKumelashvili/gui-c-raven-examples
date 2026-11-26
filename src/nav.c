@@ -47,9 +47,10 @@ static const NavEntry k_overlays[] = {
 };
 static const NavEntry k_text[] = { { "text.markdown", "Typography & Markdown" }, { "text.editor", "Code editor" } };
 static const NavEntry k_tools[] = { { "tools.nodes", "Node graph" }, { "tools.timeline", "Timeline" } };
+/* "@key": the title differs between systems (platform/<os>/strings.csv), read with app_text */
 static const NavEntry k_custom[] = {
-	{ "custom.nativemenu", "macOS context menu" }, { "custom.finder", "Finder file panels" },
-	{ "custom.notify", "macOS notifications" }, { "custom.datatable", "Data table" },
+	{ "custom.nativemenu", "@nav.nativemenu" }, { "custom.finder", "@nav.finder" },
+	{ "custom.notify", "@nav.notify" }, { "custom.datatable", "Data table" },
 	{ "custom.buttongroup", "Button group" }, { "custom.segmented", "Segmented control" },
 	{ "custom.popover", "Popover" }, { "custom.omnibar", "Omni bar" },
 	{ "custom.fileinput", "File input" }, { "custom.textarea", "Plain textarea" },
@@ -215,7 +216,7 @@ void nav_go(const char* id) {
 			break;
 		}
 	}
-	snprintf(crumbs, sizeof(crumbs), "Components|%s|%s", section->title, entry->title);
+	snprintf(crumbs, sizeof(crumbs), "Components|%s|%s", section->title, app_text(entry->title));
 	Rbreadcrumb_set_items(Rwidget_find(g_window, "crumbs"), crumbs);
 
 	update_arrows();
@@ -240,7 +241,7 @@ static void on_tree_selection(Rid tree, Rid item, void* user_data) {
 	if (entry) nav_go(entry->id);
 }
 
-/* A section row: a click folds and unfolds it, as in the sidebar of Finder. */
+/* A section row: a click folds and unfolds it, as in the sidebar of Finder or Explorer. */
 static void on_tree_activated(Rid tree, Rid item, void* user_data) {
 	(void)tree;
 	(void)user_data;
@@ -260,13 +261,13 @@ void nav_rebuild(const char* filter) {
 		for (e = 0; e < section->count; e++) {
 			const NavEntry* entry = &section->entries[e];
 			Rid item;
-			if (filter && filter[0] && !section_matches && !contains_nocase(entry->title, filter)) continue;
+			if (filter && filter[0] && !section_matches && !contains_nocase(app_text(entry->title), filter)) continue;
 			if (parent == R_INVALID_ID) {
 				parent = Rtree_view_add_item(tree, R_INVALID_ID, section->title);
 				if (g_icons[s] != R_INVALID_ID) Rtree_item_set_icon(parent, g_icons[s], 0.0f, 0.0f, 1.0f, 1.0f);
 				Rtree_item_set_expanded(parent, R_TRUE);
 			}
-			item = Rtree_view_add_item(tree, parent, entry->title);
+			item = Rtree_view_add_item(tree, parent, app_text(entry->title));
 			Rtree_item_set_user_handle(item, (void*)entry);
 		}
 	}

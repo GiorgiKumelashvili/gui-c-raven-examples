@@ -1,0 +1,8 @@
+# Line endings by kind, whatever core.autocrlf says
+* text=auto
+*.sh text eol=lf
+*.bat text eol=crlf
+# Raven reads these as they are on disk: its Markdown tables do not accept CRLF
+*.xml text eol=lf
+*.csv text eol=lf
+*.png binary

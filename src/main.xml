@@ -6,6 +6,10 @@
   resized (Splitter) with the tree of components, and the pages in a
   Switcher. Over everything: the layer of the popover and the toast.
   Save this file, or a page, while the app runs: the window follows.
+
+  Shortcuts are written as on macOS (Super is Command); on Windows
+  platform/windows/native_win32.c makes them Ctrl ones. "@key" texts come
+  from platform/<os>/strings.csv: the wording of each system.
 -->
 <Window Title="Raven Components" Width="1320" Height="840" MinWidth="900" MinHeight="560">
 	<Include Source="widgets.xml"/>
@@ -67,12 +71,12 @@
 					<MenuItem Text="Welcome" Shortcut="Super+1" OnClicked="go:home"/>
 					<MenuItem Text="Data Table" Shortcut="Super+2" OnClicked="go:custom.datatable"/>
 					<MenuItem Text="Segmented Control" Shortcut="Super+3" OnClicked="go:custom.segmented"/>
-					<MenuItem Text="macOS Context Menu" Shortcut="Super+4" OnClicked="go:custom.nativemenu"/>
+					<MenuItem Text="@menu.go.nativemenu" Shortcut="Super+4" OnClicked="go:custom.nativemenu"/>
 					<MenuItem Text="Node Graph" Shortcut="Super+5" OnClicked="go:tools.nodes"/>
 				</Menu>
 				<Menu Text="Window">
 					<MenuItem Text="Minimize" Shortcut="Super+M" OnClicked="window.minimize"/>
-					<MenuItem Text="Zoom" OnClicked="window.maximize"/>
+					<MenuItem Text="@menu.window.zoom" OnClicked="window.maximize"/>
 				</Menu>
 				<Menu Text="Help">
 					<MenuItem Text="Raven on GitHub" OnClicked="open:https://github.com/oscar-soirey/Raven"/>
@@ -91,7 +95,7 @@
 								<Label Text="What Raven can do" TextSize="11" Opacity="0.55"/>
 							</VBox>
 						</HBox>
-						<TextInput Name="nav_filter" Placeholder="Filter components  (Cmd+F)" Slot.Padding="12,2"/>
+						<TextInput Name="nav_filter" Placeholder="@header.filter" Slot.Padding="12,2"/>
 						<!-- a light hover on the rows, the same in dark and light looks -->
 						<TreeView Name="nav" Slot.Fill="1" Slot.Padding="6,0,6,0" Color.RowHovered="#8E8E9324"/>
 						<Separator/>
@@ -105,17 +109,17 @@
 				<!-- the content -->
 				<VBox Slot.Fill="0.77">
 					<HBox Spacing="8" Slot.Padding="16,10,16,10">
-						<Button Text="Sidebar" Style="Flat" OnClicked="toggle:sidebar" Tooltip="Show or hide the sidebar (Cmd+Alt+S)"/>
+						<Button Text="Sidebar" Style="Flat" OnClicked="toggle:sidebar" Tooltip="@header.sidebar.tip"/>
 						<ButtonGroup Gap="0">
-							<Button Name="nav_back" Style="Flat" OnClicked="nav.back" Tooltip="Back (Cmd+[, or swipe)" Enabled="false">
+							<Button Name="nav_back" Style="Flat" OnClicked="nav.back" Tooltip="@header.back.tip" Enabled="false">
 								<Image Source="icons/chevron-left.svg" Width="14" Height="14" TintText="true"/>
 							</Button>
-							<Button Name="nav_forward" Style="Flat" OnClicked="nav.forward" Tooltip="Forward (Cmd+])" Enabled="false">
+							<Button Name="nav_forward" Style="Flat" OnClicked="nav.forward" Tooltip="@header.forward.tip" Enabled="false">
 								<Image Source="icons/chevron-right.svg" Width="14" Height="14" TintText="true"/>
 							</Button>
 						</ButtonGroup>
 						<Breadcrumb Name="crumbs" Items="Components" Slot.Fill="1" Slot.VAlign="Center"/>
-						<Button Text="Search   Cmd+K" Style="Flat" OnClicked="omni.open" Tooltip="Command palette: pages and commands"/>
+						<Button Text="@header.search" Style="Flat" OnClicked="omni.open" Tooltip="Command palette: pages and commands"/>
 						<Button Text="GitHub" Style="Flat" OnClicked="open:https://github.com/oscar-soirey/Raven"/>
 					</HBox>
 					<Separator/>
@@ -233,7 +237,7 @@
 			</Border>
 		</Canvas>
 
-		<!-- the command palette (custom, omnibar.c): Cmd+K -->
+		<!-- the command palette (custom, omnibar.c): Cmd+K, Ctrl+K on Windows -->
 		<Border Name="omni_scrim" Visibility="Collapsed" Background="#00000059" CornerRadius="0" Appear="Fade"/>
 		<Border Name="omni" Visibility="Collapsed" Width="620" Padding="12,16,12,14" CornerRadius="14" BorderWidth="1" Shadow="44,0,18" Appear="Zoom"
 			Slot.HAlign="Center" Slot.VAlign="Top" Slot.Padding="0,90,0,0">

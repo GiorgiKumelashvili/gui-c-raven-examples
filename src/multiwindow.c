@@ -84,6 +84,7 @@ static void on_action(Rid sender, const char* action, void* user_data) {
 		Rwindow_set_position(window, x + 80 + 36 * ((g_opened - 1) % 8), y + 80 + 36 * ((g_opened - 1) % 8));
 		Rwindow_set_close_callback(window, on_close, NULL);
 		native_live_resize_enable(window);
+		native_adapt_shortcuts(Rwindow_get_content(window), APP_UI_DIR "/windows/counter.xml");
 		g_windows[g_window_count++] = window;
 	} else if (strcmp(action, "mw.close_all") == 0) {
 		int i;
@@ -120,6 +121,10 @@ void multiwindow_init(void) {
 }
 
 void multiwindow_bind_widgets(void) {
+	int i;
 	Rwindow_set_close_callback(g_window, on_main_close, NULL);
+	/* a live reload of counter.xml gave the counters its shortcuts again */
+	prune();
+	for (i = 0; i < g_window_count; i++) native_adapt_shortcuts(Rwindow_get_content(g_windows[i]), APP_UI_DIR "/windows/counter.xml");
 	show();
 }

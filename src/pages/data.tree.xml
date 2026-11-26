@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Page Name="page.data.tree" Title="Tree" Subtitle="TreeView: rows inside rows, virtualized. Items come from XML or from C (Rtree_view_add_item) and can have icons, as in the sidebar. Right click a row for its context menu.">
 	<Demo Title="TreeView" Note="Arrow keys move and fold; drag and drop is available from C (Rtree_view_set_drag_type).">
-		<Checkbox Text="Select several rows (Cmd / Shift + click)" OnChanged="tree.multi"/>
+		<Checkbox Text="@page.tree.multi" OnChanged="tree.multi"/>
 		<TreeView Name="demo_tree" Height="330">
 			<Item Text="raven-app" Expanded="true">
 				<Item Text="src" Expanded="true">

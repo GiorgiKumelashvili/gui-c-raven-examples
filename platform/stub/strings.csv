@@ -1,0 +1,80 @@
+# The wording of the app on systems without native services in this app (Linux...).
+# Same keys in platform/macos and platform/windows (CMake checks it).
+key,en
+nav.nativemenu,"Native context menu"
+nav.finder,"Native file dialogs"
+nav.notify,"Native notifications"
+omni.notify,"Send a notification"
+menu.go.nativemenu,"Native Context Menu"
+menu.window.zoom,"Maximize"
+header.filter,"Filter components  (Super+F)"
+header.sidebar.tip,"Show or hide the sidebar (Super+Alt+S)"
+header.back.tip,"Back (Super+[, or the back button of the mouse)"
+header.forward.tip,"Forward (Super+])"
+header.search,"Search   Super+K"
+native.item.copy,"Copy"
+native.item.paste,"Paste"
+native.item.rename,"Rename"
+native.item.share,"Share..."
+native.item.tag,"Add tag"
+native.item.favorite,"Add to favorites"
+native.item.info,"Properties"
+native.item.trash,"Move to Trash"
+native.menu.chosen,"Native menu: {0}"
+files.unsupported,"No file dialog of the system in this app here: see File input."
+notify.simple.body,"Hello from a Raven app."
+notify.badge.status,"Look at the icon of the app, where the desktop shows badges."
+notify.attention.status,"Switch to another app now: the window asks for attention in 3 seconds."
+home.native.title,"Native context menu"
+home.native.text,"Custom: the menu of the system on macOS and Windows; Raven's menu here."
+home.native.heading,"Native services"
+home.native.table,"| Asked for | Where | How |
+|---|---|---|
+| Native context menu | Custom | macOS and Windows only (`platform/<os>/`); Raven's menu here |
+| Native file dialogs | Custom | macOS and Windows only; Raven's `Rfile_dialog_open` here |
+| Notifications | Custom | Raven's `Rnotification_show` (org.freedesktop.Notifications) |
+| Omni bar | Custom | `omnibar.c`, also Super+K over the window |
+| Back / forward | header arrows | history in `nav.c`, the side buttons of the mouse |"
+page.nativemenu.title,"Native context menu"
+page.nativemenu.subtitle,"Raven draws its own menus everywhere. On macOS and Windows this page opens the menu of the system itself (platform/macos, platform/windows). This system has none in the app: it falls back to Raven's menu."
+page.nativemenu.demo,"System menu"
+page.nativemenu.area,"native menu (where there is one)"
+page.finder.title,"Native file dialogs"
+page.finder.subtitle,"On macOS and Windows these fields call the dialogs of the system directly (platform/macos, platform/windows). This system has none in the app: see File input, which uses Raven's Rfile_dialog_open."
+page.finder.open,"Open dialog"
+page.finder.multi,"Ctrl+click to choose several"
+page.finder.save,"Save dialog and file manager"
+page.finder.save.note,"Show in the file manager opens it with the last file chosen selected (macOS and Windows)."
+page.finder.reveal,"Show in the file manager"
+page.finder.home,"Open Home"
+page.notify.title,"Native notifications"
+page.notify.subtitle,"Notifications of the system. macOS and Windows have their own in platform/; here Raven's Rnotification_show sends them (org.freedesktop.Notifications)."
+page.notify.center,"Notifications"
+page.notify.settings.tip,"Opens the notification settings of the system (macOS and Windows)"
+page.notify.settings.note,"Where the desktop has no notification server, nothing is shown."
+page.notify.dock,"The icon of the app"
+page.notify.dock.note,"Rtaskbar_set_badge: a number on the icon where the launcher shows one; Rwindow_request_attention marks the window urgent."
+page.notify.attention,"Attention in 3 s"
+page.http.subtitle,"A request with a method, a URL, headers and a body; the answer must be JSON. The request goes through NSURLSession on macOS and WinHTTP on Windows (platform/); this system has none in the app. The page is src/http.c."
+page.fileinput.subtitle,"As Blueprint's FileInput: the name of the file chosen and a Browse button. <FileInput> is declared in src/widgets.xml; the button calls Rfile_dialog_open: the dialog of the system on Windows and Linux, Raven's own browser on macOS."
+page.omnibar.subtitle,"One field that finds every page and runs commands (themes, sidebar, history, notifications). Type a few letters: every word must match; titles that start with them come first. Up / Down move, Enter or a click runs, Escape clears. src/omnibar.c; the same code drives the command palette laid over the window with Super+K."
+page.omnibar.open,"Open the command palette   Super+K"
+page.context.subtitle,"Raven's own menus: any Menu without a parent opens as a context menu. Rwidget_set_context_menu attaches one to a widget (right click); Rmenu_open opens it anywhere. They have check items, separators, shortcuts and nested menus. For the menu of the system, see Custom, Native context menu."
+page.menubar.subtitle,"On macOS, the first MenuBar of a window goes to the menu bar of the system, at the top of the screen. Elsewhere it is drawn in the window. Native=""false"" keeps it in the window everywhere, as below."
+page.menubar.demo,"The menu bar of the window"
+page.menubar.note,"Shortcuts are written with Super (Command on macOS). Try Super+1 to Super+5 (Go menu), or View, Theme."
+page.menubar.list,"- **File** - New Window, Open, Open Recent (a sub-menu), Close Window
+- **Edit** - Undo, Redo, Cut, Copy, Paste, Find Component (`Super+F`)
+- **View** - Theme (every look of Raven), Toggle Dark / Light, Toggle Sidebar
+- **Go** - jumps to pages, with shortcuts
+- **Help** - opens links with the action `open:URL`"
+page.tree.multi,"Select several rows (Ctrl / Shift + click)"
+page.tooltip.save,"Save the document (Ctrl+S)"
+page.editor.subtitle,"TextEditor: colors for many languages, proposals while typing, brackets and quotes closed, indentation, line numbers, Ctrl + wheel to zoom. Edit freely."
+page.markdown.select,"Selectable=""true"": drag over the text, then Ctrl+C."
+dock.terminal,"$ cmake --build build
+[1/4] Building C object src/roundlist.c.o
+[2/4] Building C object src/http.c.o
+[3/4] Building C object platform/stub/native_stub.c.o
+[4/4] Linking C executable raven_app
+$ ./run.sh"

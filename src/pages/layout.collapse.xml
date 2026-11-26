@@ -29,6 +29,9 @@
 			<Expander Title="Does it run on macOS?">
 				<Label Wrap="true" Opacity="0.8" Text="Yes: Cocoa windows, the menu bar of the system, and Vulkan through MoltenVK."/>
 			</Expander>
+			<Expander Title="Does it run on Windows?">
+				<Label Wrap="true" Opacity="0.8" Text="Yes: Win32 windows on Windows 10 and 11, the dialogs, notifications and taskbar of the system, and Vulkan through the driver of the GPU."/>
+			</Expander>
 			<Expander Title="Can I nest them?">
 				<VBox Spacing="6">
 					<Label Text="Of course." Opacity="0.8"/>

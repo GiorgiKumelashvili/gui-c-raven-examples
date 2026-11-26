@@ -124,8 +124,9 @@
 	</Widget>
 
 	<!--
-	  Native file input (custom, macOS): the same field, but the button opens
-	  the panel of Finder (NSOpenPanel) as a sheet of the window.
+	  Native file input (custom): the same field, but the button opens the
+	  dialog of the system itself (platform/native.h, native_open_dialog): the
+	  panel of Finder as a sheet on macOS, IFileOpenDialog on Windows.
 	  Kind: "" any file, images, documents, multi, folder.
 	-->
 	<Widget Name="NativeFileInput" Placeholder="No file selected" Browse="Choose..." Kind="">

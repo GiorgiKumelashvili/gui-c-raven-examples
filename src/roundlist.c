@@ -12,8 +12,17 @@
 #include <math.h>
 #include <stdlib.h>
 #include <string.h>
-#include <strings.h>
 #include "app.h"
+
+/* strcasecmp is POSIX (<strings.h>): Visual C++ has neither */
+static int equal_nocase(const char* a, const char* b) {
+	for (; *a && *b; a++, b++) {
+		char ca = *a >= 'A' && *a <= 'Z' ? (char)(*a + 32) : *a;
+		char cb = *b >= 'A' && *b <= 'Z' ? (char)(*b + 32) : *b;
+		if (ca != cb) return 0;
+	}
+	return *a == *b;
+}
 
 typedef struct RoundList {
 	char** titles;
@@ -193,8 +202,8 @@ static int rl_attribute(Rid widget, const char* name, const char* value, void* u
 	RoundList* rl = rl_of(widget);
 	(void)user_data;
 	if (!rl) return R_FALSE;
-	if (strcasecmp(name, "RowRadius") == 0) rl->radius = (float)atof(value);
-	else if (strcasecmp(name, "RowHeight") == 0) rl->row_h = (float)atof(value) > 12.0f ? (float)atof(value) : 12.0f;
+	if (equal_nocase(name, "RowRadius")) rl->radius = (float)atof(value);
+	else if (equal_nocase(name, "RowHeight")) rl->row_h = (float)atof(value) > 12.0f ? (float)atof(value) : 12.0f;
 	else return R_FALSE;
 	return R_TRUE;
 }

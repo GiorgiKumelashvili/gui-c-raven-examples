@@ -2,7 +2,8 @@
  * Omni bar (custom): one field that finds pages and runs commands.
  *
  * Two of them share this code: the command palette, laid over the window by
- * main.xml and opened with Cmd+K, and the one embedded in the Omni bar page.
+ * main.xml and opened with Cmd+K (Ctrl+K on Windows), and the one embedded in
+ * the Omni bar page.
  * Each is a TextInput over a ListView: typing filters (every word must
  * appear, titles that start with the text come first), Up / Down move in
  * the results, Enter or a click runs the one selected, Escape closes.
@@ -14,7 +15,7 @@
 #include "app.h"
 
 typedef struct OmniItem {
-	const char* label;   /* page title or command */
+	const char* label;   /* page title or command; "@key": read with app_text, never kept */
 	const char* detail;  /* section, or "Command" */
 	const char* page;    /* page id, or NULL */
 	const char* action;  /* action name, or NULL */
@@ -31,7 +32,7 @@ static const OmniItem k_commands[] = {
 	{ "Toggle sidebar", "Command", NULL, "toggle:sidebar" },
 	{ "Go back", "Command", NULL, "nav.back" },
 	{ "Go forward", "Command", NULL, "nav.forward" },
-	{ "Send a macOS notification", "Command", NULL, "notify.simple" },
+	{ "@omni.notify", "Command", NULL, "notify.simple" },
 	{ "Show a toast", "Command", NULL, "say:Hello from the omni bar" },
 	{ "Open Raven on GitHub", "Command", NULL, "open:https://github.com/oscar-soirey/Raven" },
 };
@@ -85,7 +86,7 @@ static int matches(const OmniItem* item, const char* query) {
 		while (*word == ' ') word++;
 		length = strcspn(word, " ");
 		if (length == 0) break;
-		if (find_nocase(item->label, word, length) < 0 && find_nocase(item->detail, word, length) < 0) return 0;
+		if (find_nocase(app_text(item->label), word, length) < 0 && find_nocase(item->detail, word, length) < 0) return 0;
 		word += length;
 	}
 	return 1;
@@ -100,7 +101,7 @@ static void filter(Omni* omni, const char* query) {
 	/* the titles that start with the query, then the others */
 	for (pass = 0; pass < 2; pass++) {
 		for (i = 0; i < g_item_count; i++) {
-			int starts = query[0] && find_nocase(g_items[i].label, query, strlen(query)) == 0;
+			int starts = query[0] && find_nocase(app_text(g_items[i].label), query, strlen(query)) == 0;
 			if (!matches(&g_items[i], query) || (pass == 0) != starts) continue;
 			if (!query[0] && pass == 0) continue;
 			omni->results[omni->count++] = i;
@@ -110,7 +111,7 @@ static void filter(Omni* omni, const char* query) {
 		const char* titles[MAX_ITEMS];
 		const char* details[MAX_ITEMS];
 		for (i = 0; i < omni->count; i++) {
-			titles[i] = g_items[omni->results[i]].label;
+			titles[i] = app_text(g_items[omni->results[i]].label); /* copied by the list */
 			details[i] = g_items[omni->results[i]].detail;
 		}
 		roundlist_set_items(list, omni->count, titles, details);

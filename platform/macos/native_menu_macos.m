@@ -7,7 +7,8 @@
  * content view and tracked by AppKit until the user picks or dismisses.
  *
  * An item is "Title", "symbol.name|Title" (an SF Symbol before the title)
- * or "-" (a separator).
+ * or "-" (a separator). The contract is platform/native.h; Windows has its
+ * own in platform/windows/native_menu_win32.c.
  */
 
 #import <AppKit/AppKit.h>

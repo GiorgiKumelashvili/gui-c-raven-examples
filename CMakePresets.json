@@ -1,0 +1,45 @@
+{
+	"version": 3,
+	"cmakeMinimumRequired": { "major": 3, "minor": 21, "patch": 0 },
+	"configurePresets": [
+		{
+			"name": "base",
+			"hidden": true,
+			"binaryDir": "${sourceDir}/build/${presetName}"
+		},
+		{
+			"name": "windows-msvc",
+			"displayName": "Windows: Visual C++ (newest Visual Studio), Debug and Release",
+			"inherits": "base",
+			"condition": { "type": "equals", "lhs": "${hostSystemName}", "rhs": "Windows" }
+		},
+		{
+			"name": "windows-mingw-debug",
+			"displayName": "Windows: MinGW-w64 GCC + Ninja, Debug",
+			"inherits": "base",
+			"generator": "Ninja",
+			"cacheVariables": { "CMAKE_BUILD_TYPE": "Debug", "CMAKE_C_COMPILER": "gcc" },
+			"condition": { "type": "equals", "lhs": "${hostSystemName}", "rhs": "Windows" }
+		},
+		{
+			"name": "windows-mingw-release",
+			"displayName": "Windows: MinGW-w64 GCC + Ninja, Release",
+			"inherits": "windows-mingw-debug",
+			"cacheVariables": { "CMAKE_BUILD_TYPE": "Release" }
+		},
+		{
+			"name": "macos",
+			"displayName": "macOS: app bundle, Debug",
+			"inherits": "base",
+			"cacheVariables": { "CMAKE_BUILD_TYPE": "Debug" },
+			"condition": { "type": "equals", "lhs": "${hostSystemName}", "rhs": "Darwin" }
+		}
+	],
+	"buildPresets": [
+		{ "name": "windows-msvc-debug", "configurePreset": "windows-msvc", "configuration": "Debug" },
+		{ "name": "windows-msvc-release", "configurePreset": "windows-msvc", "configuration": "Release" },
+		{ "name": "windows-mingw-debug", "configurePreset": "windows-mingw-debug" },
+		{ "name": "windows-mingw-release", "configurePreset": "windows-mingw-release" },
+		{ "name": "macos", "configurePreset": "macos" }
+	]
+}

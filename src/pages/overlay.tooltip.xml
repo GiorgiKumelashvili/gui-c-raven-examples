@@ -2,7 +2,7 @@
 <Page Name="page.overlay.tooltip" Title="Tooltip" Subtitle="Tooltip=&quot;...&quot; on any widget: shown when the pointer rests on it.">
 	<Demo Title="Rest the pointer on these">
 		<HBox Spacing="12">
-			<Button Text="Save" Style="Primary" Tooltip="Save the document (Cmd+S)"/>
+			<Button Text="Save" Style="Primary" Tooltip="@page.tooltip.save"/>
 			<Button Text="Disabled" Enabled="false" Tooltip="Even a disabled button explains itself"/>
 			<Checkbox Text="Autosave" Style="Switch" Checked="true" Tooltip="Saves every 30 seconds" Slot.VAlign="Center"/>
 			<Pill Text="beta" Color="#8E4EC6" Tooltip="This feature may change"/>

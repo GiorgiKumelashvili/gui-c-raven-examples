@@ -29,6 +29,16 @@ static int starts_with(const char* text, const char* prefix) {
 	return strncmp(text, prefix, strlen(prefix)) == 0;
 }
 
+/* The name of the file in a path, with either separator (Windows paths use backslashes). */
+static const char* path_basename(const char* path) {
+	const char* name = path;
+	const char* cursor;
+	for (cursor = path; *cursor; cursor++) {
+		if ((*cursor == '/' || *cursor == '\\') && cursor[1]) name = cursor + 1;
+	}
+	return name;
+}
+
 /* The root of what contains a widget: a dialog content, a popup, or the window content. */
 static Rid root_of(Rid widget) {
 	Rid parent;
@@ -465,27 +475,42 @@ static void on_tree_context(Rid tree, Rid item, float x, float y, void* user_dat
 	Rmenu_open(g_tree_menu, g_window, x, y);
 }
 
-static const char* const k_native_items[] = {
-	"doc.on.doc|Copy", "doc.on.clipboard|Paste", "pencil|Rename", "-",
-	"square.and.arrow.up|Share...", "tag|Add tag", "star|Add to favorites", "-",
-	"info.circle|Get info", "trash|Move to Trash"
+/* An SF Symbol (Windows shows the matching Segoe Fluent icon) and the key of
+ * its title in platform/<os>/strings.csv ("Move to Trash", "Delete"). NULL: a separator. */
+static const struct {
+	const char* symbol;
+	const char* key;
+} k_native_items[] = {
+	{ "doc.on.doc", "native.item.copy" }, { "doc.on.clipboard", "native.item.paste" }, { "pencil", "native.item.rename" }, { NULL, NULL },
+	{ "square.and.arrow.up", "native.item.share" }, { "tag", "native.item.tag" }, { "star", "native.item.favorite" }, { NULL, NULL },
+	{ "info.circle", "native.item.info" }, { "trash", "native.item.trash" }
 };
 #define NATIVE_COUNT ((int)(sizeof(k_native_items) / sizeof(k_native_items[0])))
 
 static void native_menu_at(float x, float y) {
 	char text[96];
-	int chosen = native_context_menu(g_window, x, y, k_native_items, NATIVE_COUNT);
+	char specs[NATIVE_COUNT][96];
+	const char* items[NATIVE_COUNT];
+	const char* title;
+	int chosen, i;
+	for (i = 0; i < NATIVE_COUNT; i++) {
+		if (k_native_items[i].symbol) snprintf(specs[i], sizeof(specs[i]), "%s|%s", k_native_items[i].symbol, Rtr(k_native_items[i].key));
+		else snprintf(specs[i], sizeof(specs[i]), "-");
+		items[i] = specs[i];
+	}
+	chosen = native_context_menu(g_window, x, y, items, NATIVE_COUNT);
 	if (chosen == -2) {
-		/* not on macOS: Raven's menu instead */
+		/* no native menu on this system: Raven's menu instead */
 		Rmenu_open(g_raven_menu, g_window, x, y);
 		set_label("native_result", "No native menu on this system: Raven's menu was shown.");
 		return;
 	}
-	if (chosen < 0) {
+	if (chosen < 0 || chosen >= NATIVE_COUNT || !k_native_items[chosen].key) {
 		set_label("native_result", "Dismissed.");
 		return;
 	}
-	snprintf(text, sizeof(text), "macOS menu: %s", strchr(k_native_items[chosen], '|') + 1);
+	title = Rtr(k_native_items[chosen].key);
+	snprintf(text, sizeof(text), "%s", Rtr_format("native.menu.chosen", &title, 1));
 	set_label("native_result", text);
 	app_toast(text, R_TOAST_INFO);
 }
@@ -601,8 +626,7 @@ static void browse(Rid sender, const char* kind) {
 	if (Rfile_dialog_get_result_count() > 1) {
 		snprintf(text, sizeof(text), "%d files chosen", Rfile_dialog_get_result_count());
 	} else {
-		const char* slash = strrchr(path, '/');
-		snprintf(text, sizeof(text), "%s", slash ? slash + 1 : path);
+		snprintf(text, sizeof(text), "%s", path_basename(path));
 	}
 	if (label != R_INVALID_ID && Rwidget_get_type(label) == R_WIDGET_LABEL) {
 		Rlabel_set_text(label, text);
@@ -613,7 +637,9 @@ static void browse(Rid sender, const char* kind) {
 }
 
 /* ---------------------------------------------------------------------------
- *  macOS: Finder panels and notifications
+ *  Native services (platform/native.h): the file dialogs of the system, its
+ *  notifications, the badge of the app icon. Pages custom.finder.xml and
+ *  custom.notify.xml; their wording is in platform/<os>/strings.csv.
  * ------------------------------------------------------------------------- */
 
 static Rid g_finder_label = R_INVALID_ID;
@@ -629,9 +655,8 @@ static void on_finder_paths(int count, const char* const* paths, void* user_data
 	}
 	snprintf(g_finder_path, sizeof(g_finder_path), "%s", paths[0]);
 	if (g_finder_label != R_INVALID_ID) {
-		const char* slash = strrchr(paths[0], '/');
 		if (count > 1) snprintf(text, sizeof(text), "%d files chosen", count);
-		else snprintf(text, sizeof(text), "%s", slash && slash[1] ? slash + 1 : paths[0]);
+		else snprintf(text, sizeof(text), "%s", path_basename(paths[0]));
 		Rlabel_set_text(g_finder_label, text);
 		Rwidget_set_attribute(g_finder_label, "Opacity", "1");
 	}
@@ -650,18 +675,20 @@ static void on_finder(Rid sender, const char* action, void* user_data) {
 		/* the label of the field is the first child of the row of the button */
 		Rid row = Rwidget_get_parent(sender);
 		g_finder_label = row != R_INVALID_ID ? Rwidget_get_child(row, 0) : R_INVALID_ID;
-		if (!native_open_panel(g_window, action[11] == ':' ? action + 12 : NULL, on_finder_paths, NULL)) {
-			set_label("finder_status", "No Finder panel on this system.");
+		if (!native_open_dialog(g_window, action[11] == ':' ? action + 12 : NULL, on_finder_paths, NULL)) {
+			set_label("finder_status", Rtr("files.unsupported"));
 		}
 	} else if (strcmp(action, "finder.save") == 0) {
 		g_finder_label = R_INVALID_ID;
-		native_save_panel(g_window, "Untitled report.pdf", on_finder_paths, NULL);
+		if (!native_save_dialog(g_window, "Untitled report.pdf", on_finder_paths, NULL)) {
+			set_label("finder_status", Rtr("files.unsupported"));
+		}
 	} else if (strcmp(action, "finder.reveal") == 0) {
-		native_reveal_in_finder(g_finder_path);
+		native_reveal_file(g_finder_path);
 	} else if (strcmp(action, "finder.home") == 0) {
-		native_open_in_finder("~");
+		native_open_known_folder(NATIVE_FOLDER_HOME);
 	} else if (strcmp(action, "finder.downloads") == 0) {
-		native_open_in_finder("~/Downloads");
+		native_open_known_folder(NATIVE_FOLDER_DOWNLOADS);
 	}
 }
 
@@ -676,7 +703,7 @@ static void on_notify(Rid sender, const char* action, void* user_data) {
 	(void)sender;
 	(void)user_data;
 	if (strcmp(action, "notify.simple") == 0) {
-		native_notify("Raven Components", "", "Hello from a Raven app: this is the Notification Center of macOS.", 0, 0.0, on_notify_status, NULL);
+		native_notify("Raven Components", "", Rtr("notify.simple.body"), 0, 0.0, on_notify_status, NULL);
 	} else if (strcmp(action, "notify.rich") == 0) {
 		native_notify("Build finished", "raven_app - Release", "128 files compiled in 8.2 s. 0 warnings.", 1, 0.0, on_notify_status, NULL);
 	} else if (strcmp(action, "notify.delayed") == 0) {
@@ -684,17 +711,17 @@ static void on_notify(Rid sender, const char* action, void* user_data) {
 		set_label("notify_status", "Scheduling...");
 	} else if (strcmp(action, "notify.badge") == 0) {
 		snprintf(text, sizeof(text), "%d", ++badge);
-		native_dock_badge(text);
-		set_label("notify_status", "Look at the Dock icon.");
+		native_set_badge(text);
+		set_label("notify_status", Rtr("notify.badge.status"));
 	} else if (strcmp(action, "notify.badge.clear") == 0) {
 		badge = 0;
-		native_dock_badge(NULL);
+		native_set_badge(NULL);
 		set_label("notify_status", "Badge cleared.");
 	} else if (strcmp(action, "notify.settings") == 0) {
 		native_open_notification_settings();
 	} else if (strcmp(action, "notify.attention") == 0) {
 		g_attention_at = Rget_time() + 3.0;
-		set_label("notify_status", "Switch to another app now: the Dock icon bounces in 3 seconds.");
+		set_label("notify_status", Rtr("notify.attention.status"));
 	}
 }
 
@@ -935,6 +962,9 @@ void demos_init(void) {
 
 	g_raven_menu = Rwidget_create_from_xml(k_raven_menu_xml, sizeof(k_raven_menu_xml) - 1);
 	g_tree_menu = Rwidget_create_from_xml(k_tree_menu_xml, sizeof(k_tree_menu_xml) - 1);
+	/* written with Super (Command) as main.xml: Ctrl on Windows */
+	native_adapt_shortcuts(g_raven_menu, k_raven_menu_xml);
+	native_adapt_shortcuts(g_tree_menu, k_tree_menu_xml);
 }
 
 /* After the window is built, and again after each live reload. */

@@ -1,0 +1,82 @@
+# The wording of the app on macOS. Same keys in platform/windows and platform/stub
+# (CMake checks it). XML shows a key with Text="@key"; C with Rtr("key").
+# Saved while the app runs: the window follows.
+key,en
+nav.nativemenu,"macOS context menu"
+nav.finder,"Finder file panels"
+nav.notify,"macOS notifications"
+omni.notify,"Send a macOS notification"
+menu.go.nativemenu,"macOS Context Menu"
+menu.window.zoom,"Zoom"
+header.filter,"Filter components  (Cmd+F)"
+header.sidebar.tip,"Show or hide the sidebar (Cmd+Alt+S)"
+header.back.tip,"Back (Cmd+[, or swipe)"
+header.forward.tip,"Forward (Cmd+])"
+header.search,"Search   Cmd+K"
+native.item.copy,"Copy"
+native.item.paste,"Paste"
+native.item.rename,"Rename"
+native.item.share,"Share..."
+native.item.tag,"Add tag"
+native.item.favorite,"Add to favorites"
+native.item.info,"Get info"
+native.item.trash,"Move to Trash"
+native.menu.chosen,"macOS menu: {0}"
+files.unsupported,"No Finder panel on this system."
+notify.simple.body,"Hello from a Raven app: this is the Notification Center of macOS."
+notify.badge.status,"Look at the Dock icon."
+notify.attention.status,"Switch to another app now: the Dock icon bounces in 3 seconds."
+home.native.title,"macOS context menu"
+home.native.text,"Custom: a real NSMenu with SF Symbols, opened over Raven."
+home.native.heading,"Native to macOS"
+home.native.table,"| Asked for | Where | How |
+|---|---|---|
+| Native macOS context menu | Custom | NSMenu from the NSWindow Raven gives (`Rwindow_get_native_handle`) |
+| Finder file panels | Custom | NSOpenPanel / NSSavePanel as sheets (`platform/macos/native_macos.m`) |
+| macOS notifications | Custom | UNUserNotificationCenter; the app is built as a bundle for it |
+| Omni bar | Custom | `omnibar.c`, also Cmd+K over the window |
+| Back / forward | header arrows | history in `nav.c`, Cmd+[ / Cmd+], swipe |"
+page.nativemenu.title,"macOS context menu"
+page.nativemenu.subtitle,"Raven draws its own menus everywhere. This one is the menu of macOS itself (NSMenu): its blur, font, keyboard navigation and SF Symbols. Raven gives the NSWindow (Rwindow_get_native_handle); platform/macos/native_menu_macos.m pops the menu up in its content view and returns the item chosen. On other systems the app falls back to Raven's menu."
+page.nativemenu.demo,"System menu (NSMenu)"
+page.nativemenu.area,"native macOS menu"
+page.finder.title,"Finder file panels"
+page.finder.subtitle,"On macOS, Raven's Rfile_dialog_open shows Raven's own file browser (it uses the system dialog on Windows and Linux). These fields open the panels of Finder itself, NSOpenPanel and NSSavePanel, as sheets that slide out of the title bar (platform/macos/native_macos.m): sidebar, iCloud, tags, Quick Look with the space bar, everything."
+page.finder.open,"NSOpenPanel"
+page.finder.multi,"Cmd-click to choose several"
+page.finder.save,"NSSavePanel and Finder"
+page.finder.save.note,"Reveal in Finder selects the last file chosen in a Finder window (NSWorkspace)."
+page.finder.reveal,"Reveal in Finder"
+page.finder.home,"Open Home in Finder"
+page.notify.title,"macOS notifications"
+page.notify.subtitle,"Banners of the Notification Center, sent with UNUserNotificationCenter (platform/macos/native_macos.m). The first one makes macOS ask for permission. They need an application bundle: the app is built as build/raven_app.app for that. When macOS refuses, the app falls back on AppleScript (shown as coming from Script Editor)."
+page.notify.center,"Notification Center"
+page.notify.settings.tip,"Opens System Settings, Notifications, Raven Components"
+page.notify.settings.note,"If macOS answered Don't Allow once, it will not ask again: turn Allow notifications on there (and choose Banners)."
+page.notify.dock,"The Dock"
+page.notify.dock.note,"NSDockTile: a badge on the icon; requestUserAttention bounces it while the app is not in front."
+page.notify.attention,"Bounce in 3 s"
+page.http.subtitle,"A request with a method, a URL, headers and a body; the answer must be JSON (anything else is refused), shown pretty-printed with its status, time and headers. The request goes through NSURLSession (platform/macos/native_macos.m) on a thread of the system and comes back to the UI thread; the page is src/http.c."
+page.fileinput.subtitle,"As Blueprint's FileInput: the name of the file chosen and a Browse button. <FileInput> is declared in src/widgets.xml; the button calls Rfile_dialog_open: the dialog of the system on Windows and Linux, Raven's own browser on macOS. For the panels of Finder, see Finder file panels."
+page.omnibar.subtitle,"One field that finds every page and runs commands (themes, sidebar, history, notifications). Type a few letters: every word must match; titles that start with them come first. Up / Down move, Enter or a click runs, Escape clears. src/omnibar.c; the same code drives the command palette laid over the window with Cmd+K."
+page.omnibar.open,"Open the command palette   Cmd+K"
+page.context.subtitle,"Raven's own menus: any Menu without a parent opens as a context menu. Rwidget_set_context_menu attaches one to a widget (right click); Rmenu_open opens it anywhere. They have check items, separators, shortcuts and nested menus. For the menu of macOS itself, see Custom, macOS context menu."
+page.menubar.subtitle,"On macOS, the first MenuBar of a window is shown in the menu bar of the system, at the top of the screen, while the window is active: look up there (File, Edit, View, Go, Window, Help). Elsewhere it is drawn in the window. Native=""false"" keeps it in the window everywhere, as below."
+page.menubar.demo,"The native menu bar"
+page.menubar.note,"Shortcuts are those of the system: Super is Command. Try Cmd+1 to Cmd+5 (Go menu), or View, Theme."
+page.menubar.list,"- **File** - New Window, Open, Open Recent (a sub-menu), Close Window
+- **Edit** - Undo, Redo, Cut, Copy, Paste, Find Component (`Cmd+F`)
+- **View** - Theme (every look of Raven), Toggle Dark / Light, Toggle Sidebar
+- **Go** - jumps to pages, with shortcuts
+- **Help** - opens links with the action `open:URL`"
+page.tree.multi,"Select several rows (Cmd / Shift + click)"
+page.tooltip.save,"Save the document (Cmd+S)"
+page.editor.subtitle,"TextEditor: colors for many languages, proposals while typing, brackets and quotes closed, indentation, line numbers, Cmd + wheel to zoom. Edit freely."
+page.markdown.select,"Selectable=""true"": drag over the text, then Cmd+C."
+dock.terminal,"$ cmake --build build
+[1/5] Building C object src/roundlist.c.o
+[2/5] Building C object src/http.c.o
+[3/5] Building OBJC object platform/macos/native_macos.m.o
+[4/5] Linking C executable raven_app.app/Contents/MacOS/raven_app
+[5/5] Signing raven_app.app ad hoc
+$ ./run.sh"

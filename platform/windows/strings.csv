@@ -1,0 +1,82 @@
+# The wording of the app on Windows. Same keys in platform/macos and platform/stub
+# (CMake checks it). XML shows a key with Text="@key"; C with Rtr("key").
+# Saved while the app runs: the window follows.
+key,en
+nav.nativemenu,"Windows context menu"
+nav.finder,"Explorer file dialogs"
+nav.notify,"Windows notifications"
+omni.notify,"Send a Windows notification"
+menu.go.nativemenu,"Windows Context Menu"
+menu.window.zoom,"Maximize"
+header.filter,"Filter components  (Ctrl+F)"
+header.sidebar.tip,"Show or hide the sidebar (Ctrl+B)"
+header.back.tip,"Back (Alt+Left, or the back button of the mouse)"
+header.forward.tip,"Forward (Alt+Right)"
+header.search,"Search   Ctrl+K"
+native.item.copy,"Copy"
+native.item.paste,"Paste"
+native.item.rename,"Rename"
+native.item.share,"Share"
+native.item.tag,"Add tag"
+native.item.favorite,"Add to Favorites"
+native.item.info,"Properties"
+native.item.trash,"Delete"
+native.menu.chosen,"Windows menu: {0}"
+files.unsupported,"No Explorer dialog could be opened."
+notify.simple.body,"Hello from a Raven app: this is a toast of Windows."
+notify.badge.status,"Look at the taskbar button."
+notify.attention.status,"Switch to another app now: the taskbar button flashes in 3 seconds."
+home.native.title,"Windows context menu"
+home.native.text,"Custom: a real Win32 menu with Segoe Fluent icons, opened over Raven."
+home.native.heading,"Native to Windows"
+home.native.table,"| Asked for | Where | How |
+|---|---|---|
+| Native Windows context menu | Custom | TrackPopupMenuEx on the HWND Raven gives (`Rwindow_get_native_handle`), Segoe Fluent icons, dark with the app |
+| Explorer file dialogs | Custom | IFileOpenDialog / IFileSaveDialog, Show in Explorer (`platform/windows/native_files_win32.c`) |
+| Windows notifications | Custom | WinRT toasts from C, taskbar badge and flash (`platform/windows/native_notify_win32.c`) |
+| Omni bar | Custom | `omnibar.c`, also Ctrl+K over the window |
+| Back / forward | header arrows | history in `nav.c`, Alt+Left / Alt+Right, the side buttons of the mouse |"
+page.nativemenu.title,"Windows context menu"
+page.nativemenu.subtitle,"Raven draws its own menus everywhere. This one is the menu of Windows itself (TrackPopupMenuEx): its font, keyboard navigation, rounded corners and shadow on Windows 11, dark or light with the app, and the icons of Segoe Fluent Icons. Raven gives the HWND (Rwindow_get_native_handle); platform/windows/native_menu_win32.c pops the menu up at the pointer and returns the item chosen. On other systems the app falls back to Raven's menu."
+page.nativemenu.demo,"System menu (Win32)"
+page.nativemenu.area,"native Windows menu"
+page.finder.title,"Explorer file dialogs"
+page.finder.subtitle,"On Windows, Raven's Rfile_dialog_open already shows the dialog of the system. These fields call it directly, IFileOpenDialog and IFileSaveDialog (platform/windows/native_files_win32.c), with a title, a button and filters of their own: navigation pane, previews, OneDrive, everything. Show in Explorer and the known folders come from the shell."
+page.finder.open,"IFileOpenDialog"
+page.finder.multi,"Ctrl+click to choose several"
+page.finder.save,"IFileSaveDialog and Explorer"
+page.finder.save.note,"Show in Explorer opens a window of Explorer with the last file chosen selected (SHOpenFolderAndSelectItems)."
+page.finder.reveal,"Show in Explorer"
+page.finder.home,"Open Home in Explorer"
+page.notify.title,"Windows notifications"
+page.notify.subtitle,"Toasts of Windows, sent through WinRT (Windows.UI.Notifications) from plain C in platform/windows/native_notify_win32.c. A program outside of a package needs an identity for them: the first toast registers the AppUserModelID Raven.Components for the current user (HKEY_CURRENT_USER, no admin rights). When WinRT fails, the app falls back on a balloon of the notification area."
+page.notify.center,"Toast notifications"
+page.notify.settings.tip,"Opens Settings, System, Notifications"
+page.notify.settings.note,"If notifications are off for Raven Components or for all apps, or Do not disturb is on, Windows keeps the toasts out of sight: turn them on there."
+page.notify.dock,"The taskbar"
+page.notify.dock.note,"Rtaskbar_set_badge: a badge on the taskbar button (an overlay icon); Rwindow_request_attention flashes the button (FlashWindowEx) while the app is not in front."
+page.notify.attention,"Flash in 3 s"
+page.http.subtitle,"A request with a method, a URL, headers and a body; the answer must be JSON (anything else is refused), shown pretty-printed with its status, time and headers. The request goes through WinHTTP (platform/windows/native_http_win32.c) on a thread of its own and comes back to the UI thread; platform/common/json_pretty.c checks and indents the JSON; the page is src/http.c."
+page.fileinput.subtitle,"As Blueprint's FileInput: the name of the file chosen and a Browse button. <FileInput> is declared in src/widgets.xml; the button calls Rfile_dialog_open: the dialog of the system on Windows and Linux, Raven's own browser on macOS. For the Explorer dialogs called directly, see Explorer file dialogs."
+page.omnibar.subtitle,"One field that finds every page and runs commands (themes, sidebar, history, notifications). Type a few letters: every word must match; titles that start with them come first. Up / Down move, Enter or a click runs, Escape clears. src/omnibar.c; the same code drives the command palette laid over the window with Ctrl+K."
+page.omnibar.open,"Open the command palette   Ctrl+K"
+page.context.subtitle,"Raven's own menus: any Menu without a parent opens as a context menu. Rwidget_set_context_menu attaches one to a widget (right click); Rmenu_open opens it anywhere. They have check items, separators, shortcuts and nested menus. For the menu of Windows itself, see Custom, Windows context menu."
+page.menubar.subtitle,"On macOS, the first MenuBar of a window goes to the menu bar of the system, at the top of the screen. On Windows, Raven draws it in the window, under the title bar (File, Edit, View, Go, Window, Help). Native=""false"" keeps it in the window everywhere, as below."
+page.menubar.demo,"The menu bar of the window"
+page.menubar.note,"main.xml writes the shortcuts of macOS; on Windows they follow Windows: Ctrl for Command, Ctrl+Y to redo, Alt+Left / Alt+Right in the history (platform/windows/native_win32.c). Try Ctrl+1 to Ctrl+5 (Go menu), or View, Theme."
+page.menubar.list,"- **File** - New Window, Open, Open Recent (a sub-menu), Close Window
+- **Edit** - Undo, Redo, Cut, Copy, Paste, Find Component (`Ctrl+F`)
+- **View** - Theme (every look of Raven), Toggle Dark / Light, Toggle Sidebar
+- **Go** - jumps to pages, with shortcuts
+- **Help** - opens links with the action `open:URL`"
+page.tree.multi,"Select several rows (Ctrl / Shift + click)"
+page.tooltip.save,"Save the document (Ctrl+S)"
+page.editor.subtitle,"TextEditor: colors for many languages, proposals while typing, brackets and quotes closed, indentation, line numbers, Ctrl + wheel to zoom. Edit freely."
+page.markdown.select,"Selectable=""true"": drag over the text, then Ctrl+C."
+dock.terminal,"> cmake --build --preset windows-msvc-debug
+[1/5] Building C object src/roundlist.c.obj
+[2/5] Building C object src/http.c.obj
+[3/5] Building C object platform/windows/native_menu_win32.c.obj
+[4/5] Building RC object platform/windows/app.rc.res
+[5/5] Linking C executable Debug/raven_app.exe
+> run.bat"

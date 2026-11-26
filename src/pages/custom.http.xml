@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<Page Name="page.custom.http" Kind="Custom" Title="Simple HTTP" Subtitle="A request with a method, a URL, headers and a body; the answer must be JSON (anything else is refused), shown pretty-printed with its status, time and headers. The request goes through NSURLSession (src/native_macos.m) on a thread of the system and comes back to the UI thread; the page is src/http.c.">
+<Page Name="page.custom.http" Kind="Custom" Title="Simple HTTP" Subtitle="@page.http.subtitle">
 	<Demo Title="Request">
 		<HBox Spacing="8">
 			<Label Text="Example" Opacity="0.6" Slot.VAlign="Center"/>
