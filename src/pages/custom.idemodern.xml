@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Page Name="page.custom.idemodern" Kind="Custom" Title="Modern IDE" Subtitle="The same database IDE as Classic IDE, in the look of the 2020s: the editor and the tool windows are rounded islands on a darker ground, outlined icons on the stripes, a project and a branch widget in the toolbar (src/themes/ide_modern.xml). The same C drives both pages (src/ide.c): double click a table, or put the caret in a statement and press Run.">
+	<Border Theme="../themes/ide_modern.xml" Background="#191A1C" BorderColor="#2B2D30" BorderWidth="1" CornerRadius="12" Padding="0" Clip="true" Height="700">
+		<VBox Spacing="0">
+
+			<!-- the main toolbar, on the ground -->
+			<HBox Spacing="4" Slot.Padding="8,6,8,6">
+				<Button Metric.PaddingX="0" Metric.PaddingY="0" Style="Flat" Tooltip="Main menu" OnClicked="idem.stub" Width="30" Height="30"><Image Source="../icons/idem/menu.svg" Width="16" Height="16" Slot.HAlign="Center" Slot.VAlign="Center"/></Button>
+				<!-- the project widget: a colored badge and the name -->
+				<Button Style="Flat" Tooltip="Projects" OnClicked="idem.stub" Height="30" Metric.PaddingX="6" Metric.PaddingY="0">
+					<HBox Spacing="8">
+						<Border Background="#2E7D5B" CornerRadius="5" Width="22" Height="22" Slot.VAlign="Center">
+							<Label Text="SD" TextSize="10" Color="#FFFFFF" Slot.HAlign="Center" Slot.VAlign="Center"/>
+						</Border>
+						<Label Text="shop-db" Color="#FFFFFF" Slot.VAlign="Center"/>
+						<Image Source="../icons/idem/chevron.svg" Width="14" Height="14" Slot.VAlign="Center"/>
+					</HBox>
+				</Button>
+				<!-- the branch widget -->
+				<Button Style="Flat" Tooltip="Git branch" OnClicked="idem.stub" Height="30" Metric.PaddingX="8" Metric.PaddingY="0">
+					<HBox Spacing="6">
+						<Image Source="../icons/idem/branch.svg" Width="16" Height="16" Slot.VAlign="Center"/>
+						<Label Text="main" Slot.VAlign="Center"/>
+						<Image Source="../icons/idem/chevron.svg" Width="14" Height="14" Slot.VAlign="Center"/>
+					</HBox>
+				</Button>
+				<Spacer Slot.Fill="1"/>
+				<ComboBox Name="idem_tx" Class="toolbar" Items="Tx: Auto|Tx: Manual" Selected="0" Width="112" OnChanged="idem.tx" Slot.VAlign="Center"/>
+				<Button Name="idem_commit" Metric.PaddingX="0" Metric.PaddingY="0" Style="Flat" Tooltip="Commit" Enabled="false" OnClicked="idem.commit" Width="30" Height="30"><Image Source="../icons/idem/commit.svg" Width="16" Height="16" Slot.HAlign="Center" Slot.VAlign="Center"/></Button>
+				<Button Name="idem_rollback" Metric.PaddingX="0" Metric.PaddingY="0" Style="Flat" Tooltip="Rollback" Enabled="false" OnClicked="idem.rollback" Width="30" Height="30"><Image Source="../icons/idem/rollback.svg" Width="16" Height="16" Slot.HAlign="Center" Slot.VAlign="Center"/></Button>
+				<Spacer Width="6"/>
+				<ComboBox Class="toolbar" Items="shop.public|shop.audit|postgres.public" Selected="0" Width="132" Tooltip="Schema the console runs in" Slot.VAlign="Center"/>
+				<Button Metric.PaddingX="0" Metric.PaddingY="0" Style="Flat" Tooltip="Run the statement under the caret" OnClicked="idem.run" Width="30" Height="30"><Image Source="../icons/idem/run.svg" Width="16" Height="16" Slot.HAlign="Center" Slot.VAlign="Center"/></Button>
+				<Button Metric.PaddingX="0" Metric.PaddingY="0" Style="Flat" Tooltip="Stop" Enabled="false" Width="30" Height="30"><Image Source="../icons/idem/stop.svg" Width="14" Height="14" Opacity="0.4" Slot.HAlign="Center" Slot.VAlign="Center"/></Button>
+				<Spacer Width="6"/>
+				<Button Metric.PaddingX="0" Metric.PaddingY="0" Style="Flat" Tooltip="Search everywhere" OnClicked="idem.stub" Width="30" Height="30"><Image Source="../icons/idem/search.svg" Width="16" Height="16" Slot.HAlign="Center" Slot.VAlign="Center"/></Button>
+				<Button Metric.PaddingX="0" Metric.PaddingY="0" Style="Flat" Tooltip="Settings" OnClicked="idem.stub" Width="30" Height="30"><Image Source="../icons/idem/gear.svg" Width="16" Height="16" Slot.HAlign="Center" Slot.VAlign="Center"/></Button>
+			</HBox>
+
+			<HBox Spacing="0" Slot.Fill="1">
+				<!-- the stripe on the left: the tool windows, as icons -->
+				<VBox Spacing="4" Width="44" Slot.Padding="6,2,4,6">
+					<Button Name="idem_stripe_db" Metric.PaddingX="0" Metric.PaddingY="0" Style="Flat" Class="stripe-on" Tooltip="Database Explorer" OnClicked="idem.stripe.db" Width="32" Height="32"><Image Source="../icons/idem/stripe_db.svg" Width="18" Height="18" Slot.HAlign="Center" Slot.VAlign="Center"/></Button>
+					<Button Metric.PaddingX="0" Metric.PaddingY="0" Style="Flat" Tooltip="Project" OnClicked="idem.stripe.files" Width="32" Height="32"><Image Source="../icons/idem/project.svg" Width="18" Height="18" Slot.HAlign="Center" Slot.VAlign="Center"/></Button>
+					<Button Metric.PaddingX="0" Metric.PaddingY="0" Style="Flat" Tooltip="Structure" OnClicked="idem.stripe.structure" Width="32" Height="32"><Image Source="../icons/idem/structure.svg" Width="18" Height="18" Slot.HAlign="Center" Slot.VAlign="Center"/></Button>
+					<Spacer Slot.Fill="1"/>
+					<Button Metric.PaddingX="0" Metric.PaddingY="0" Style="Flat" Class="stripe-on" Tooltip="Services" OnClicked="idem.show.result" Width="32" Height="32"><Image Source="../icons/idem/services.svg" Width="18" Height="18" Slot.HAlign="Center" Slot.VAlign="Center"/></Button>
+					<Button Metric.PaddingX="0" Metric.PaddingY="0" Style="Flat" Tooltip="Terminal" OnClicked="idem.stub" Width="32" Height="32"><Image Source="../icons/idem/terminal.svg" Width="18" Height="18" Slot.HAlign="Center" Slot.VAlign="Center"/></Button>
+					<Button Metric.PaddingX="0" Metric.PaddingY="0" Style="Flat" Tooltip="Problems" OnClicked="idem.show.output" Width="32" Height="32"><Image Source="../icons/idem/problems.svg" Width="18" Height="18" Slot.HAlign="Center" Slot.VAlign="Center"/></Button>
+				</VBox>
+
+				<!-- the islands; the gaps between them are the splitters -->
+				<Splitter Slot.Fill="1" MinPaneSize="150">
+					<Border Name="idem_dbpane" Background="#1E1F22" CornerRadius="10" Padding="0" Clip="true" Slot.Fill="0.27">
+						<VBox Spacing="0">
+							<HBox Spacing="2" Slot.Padding="12,6,6,4">
+								<Label Text="Database" Color="#FFFFFF" Slot.VAlign="Center" Slot.Fill="1"/>
+								<Button Metric.PaddingX="0" Metric.PaddingY="0" Style="Flat" Tooltip="New data source" OnClicked="idem.stub" Width="26" Height="26"><Image Source="../icons/idem/plus.svg" Width="16" Height="16" Slot.HAlign="Center" Slot.VAlign="Center"/></Button>
+								<Button Metric.PaddingX="0" Metric.PaddingY="0" Style="Flat" Tooltip="Refresh" OnClicked="idem.refresh" Width="26" Height="26"><Image Source="../icons/idem/refresh.svg" Width="16" Height="16" Slot.HAlign="Center" Slot.VAlign="Center"/></Button>
+								<Button Metric.PaddingX="0" Metric.PaddingY="0" Style="Flat" Tooltip="Collapse all" OnClicked="idem.collapse" Width="26" Height="26"><Image Source="../icons/idem/collapse.svg" Width="16" Height="16" Slot.HAlign="Center" Slot.VAlign="Center"/></Button>
+								<Button Metric.PaddingX="0" Metric.PaddingY="0" Style="Flat" Tooltip="More" OnClicked="idem.stub" Width="26" Height="26"><Image Source="../icons/idem/more.svg" Width="16" Height="16" Slot.HAlign="Center" Slot.VAlign="Center"/></Button>
+							</HBox>
+							<TreeView Name="idem_tree" Slot.Fill="1" Slot.Padding="4,0,4,6"/>
+						</VBox>
+					</Border>
+
+					<Splitter Orientation="Vertical" Slot.Fill="0.73" MinPaneSize="120">
+						<Border Background="#1E1F22" CornerRadius="10" Padding="0" Clip="true" Slot.Fill="0.52">
+							<TabView Name="idem_tabs" Documents="true">
+								<TextEditor Name="idem_editor" Slot.Title="console" Language="SQL" LineNumbers="true" TextSize="13"><![CDATA[-- Orders of the week, with who placed them
+SELECT o.id, c.name, o.status, o.total, o.ordered_at
+FROM orders o
+         JOIN customers c ON c.id = o.customer_id
+WHERE o.ordered_at > now() - INTERVAL '7 days'
+ORDER BY o.ordered_at DESC;
+
+SELECT * FROM products WHERE stock < 20;
+
+SELECT id, name, country FROM customers LIMIT 5;
+
+UPDATE products SET stock = stock + 10 WHERE id = 3;
+]]></TextEditor>
+								<TextEditor Name="idem_editor2" Slot.Title="monthly_report.sql" Language="SQL" LineNumbers="true" TextSize="13"><![CDATA[/* Revenue per month and country */
+SELECT date_trunc('month', o.ordered_at) AS month,
+       c.country,
+       count(*)                          AS orders,
+       sum(o.total)                      AS revenue
+FROM orders o
+         JOIN customers c ON c.id = o.customer_id
+WHERE o.status <> 'cancelled'
+GROUP BY 1, 2
+ORDER BY 1 DESC, revenue DESC;
+]]></TextEditor>
+							</TabView>
+						</Border>
+
+						<Border Background="#1E1F22" CornerRadius="10" Padding="0" Clip="true" Slot.Fill="0.48">
+							<VBox Spacing="0">
+								<HBox Spacing="2" Slot.Padding="12,6,6,0">
+									<Label Text="Services" Color="#FFFFFF" Slot.VAlign="Center" Slot.Fill="1"/>
+									<Button Metric.PaddingX="0" Metric.PaddingY="0" Style="Flat" Tooltip="More" OnClicked="idem.stub" Width="26" Height="26"><Image Source="../icons/idem/more.svg" Width="16" Height="16" Slot.HAlign="Center" Slot.VAlign="Center"/></Button>
+									<Button Metric.PaddingX="0" Metric.PaddingY="0" Style="Flat" Tooltip="Hide" OnClicked="idem.stub" Width="26" Height="26"><Image Source="../icons/idem/minus.svg" Width="16" Height="16" Slot.HAlign="Center" Slot.VAlign="Center"/></Button>
+								</HBox>
+								<TabView Name="idem_bottom" Slot.Fill="1">
+									<VBox Name="idem_result_page" Spacing="0" Slot.Title="Result">
+										<HBox Spacing="2" Slot.Padding="8,4,8,4">
+											<Button Metric.PaddingX="0" Metric.PaddingY="0" Style="Flat" Tooltip="First page" OnClicked="idem.stub" Width="26" Height="26"><Image Source="../icons/idem/first.svg" Width="14" Height="14" Slot.HAlign="Center" Slot.VAlign="Center"/></Button>
+											<Button Metric.PaddingX="0" Metric.PaddingY="0" Style="Flat" Tooltip="Previous page" OnClicked="idem.stub" Width="26" Height="26"><Image Source="../icons/idem/prev.svg" Width="14" Height="14" Slot.HAlign="Center" Slot.VAlign="Center"/></Button>
+											<Label Name="idem_rows" Text="0 rows" TextSize="12" Color="#9DA0A8" Slot.VAlign="Center" Slot.Padding="6,0,6,0"/>
+											<Button Metric.PaddingX="0" Metric.PaddingY="0" Style="Flat" Tooltip="Next page" OnClicked="idem.stub" Width="26" Height="26"><Image Source="../icons/idem/next.svg" Width="14" Height="14" Slot.HAlign="Center" Slot.VAlign="Center"/></Button>
+											<Button Metric.PaddingX="0" Metric.PaddingY="0" Style="Flat" Tooltip="Last page" OnClicked="idem.stub" Width="26" Height="26"><Image Source="../icons/idem/last.svg" Width="14" Height="14" Slot.HAlign="Center" Slot.VAlign="Center"/></Button>
+											<Spacer Width="8"/>
+											<Button Metric.PaddingX="0" Metric.PaddingY="0" Style="Flat" Tooltip="Reload the page" OnClicked="idem.run.again" Width="26" Height="26"><Image Source="../icons/idem/refresh.svg" Width="16" Height="16" Slot.HAlign="Center" Slot.VAlign="Center"/></Button>
+											<Button Metric.PaddingX="0" Metric.PaddingY="0" Style="Flat" Tooltip="Add a row" OnClicked="idem.row.add" Width="26" Height="26"><Image Source="../icons/idem/plus.svg" Width="16" Height="16" Slot.HAlign="Center" Slot.VAlign="Center"/></Button>
+											<Button Metric.PaddingX="0" Metric.PaddingY="0" Style="Flat" Tooltip="Delete the selected row" OnClicked="idem.row.delete" Width="26" Height="26"><Image Source="../icons/idem/minus.svg" Width="16" Height="16" Slot.HAlign="Center" Slot.VAlign="Center"/></Button>
+											<Spacer Slot.Fill="1"/>
+											<ComboBox Items="CSV|TSV|JSON|SQL Inserts|Markdown" Selected="0" Width="120" Tooltip="Format used to copy and export rows"/>
+											<Button Metric.PaddingX="0" Metric.PaddingY="0" Style="Flat" Tooltip="Export data" OnClicked="idem.stub" Width="26" Height="26"><Image Source="../icons/idem/export.svg" Width="16" Height="16" Slot.HAlign="Center" Slot.VAlign="Center"/></Button>
+										</HBox>
+										<Table Name="idem_grid" Slot.Fill="1"/>
+									</VBox>
+									<TextEditor Name="idem_log" Slot.Title="Output" ReadOnly="true" TextSize="12"/>
+								</TabView>
+							</VBox>
+						</Border>
+					</Splitter>
+				</Splitter>
+
+				<!-- the stripe on the right -->
+				<VBox Spacing="4" Width="44" Slot.Padding="4,2,6,6">
+					<Button Metric.PaddingX="0" Metric.PaddingY="0" Style="Flat" Tooltip="Notifications" OnClicked="idem.stub" Width="32" Height="32"><Image Source="../icons/idem/bell.svg" Width="18" Height="18" Slot.HAlign="Center" Slot.VAlign="Center"/></Button>
+					<Button Metric.PaddingX="0" Metric.PaddingY="0" Style="Flat" Tooltip="Database Changes" OnClicked="idem.stub" Width="32" Height="32"><Image Source="../icons/idem/changes.svg" Width="18" Height="18" Slot.HAlign="Center" Slot.VAlign="Center"/></Button>
+				</VBox>
+			</HBox>
+
+			<!-- the status bar: where the caret is, on the left; the file on the right -->
+			<HBox Spacing="16" Slot.Padding="14,5,14,6">
+				<Label Text="shop-db  ›  console" TextSize="12" Color="#9DA0A8"/>
+				<Label Name="idem_status" Text="Connected" TextSize="12" Color="#9DA0A8" Slot.Fill="1"/>
+				<Label Name="idem_caret" Text="1:1" TextSize="12" Color="#9DA0A8"/>
+				<Label Text="LF" TextSize="12" Color="#9DA0A8"/>
+				<Label Text="UTF-8" TextSize="12" Color="#9DA0A8"/>
+				<Label Text="4 spaces" TextSize="12" Color="#9DA0A8"/>
+				<Label Name="idem_tx_status" Text="Tx: Auto" TextSize="12" Color="#9DA0A8"/>
+			</HBox>
+		</VBox>
+	</Border>
+</Page>

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  The dark look of the classic IDEs of the 2010s (Darcula): grey panels, a
+  charcoal editor, square controls, orange keywords. Worn only by the frame of
+  the custom.ideclassic page (Theme= on its Border); it follows no other look.
+-->
+<Theme Name="IdeClassic" Look="RavenDark" Motion="Smooth" Material="Solid" Accent="#4A88C7">
+	<Colors Window="#2B2B2B" Panel="#3C3F41" Border="#2B2B2B"
+		Text="#BBBBBB" TextDisabled="#777777" TextPlaceholder="#787878"
+		Accent="#4A88C7" AccentHovered="#5394D6" AccentPressed="#3F75AD" AccentText="#FFFFFF"
+		Control="#4C5052" ControlHovered="#55595B" ControlPressed="#45494A" ControlBorder="#5E6060"
+		Input="#45494A" Focus="#3D6185" Selection="#214283" RowHovered="#FFFFFF0A"
+		Track="#45494A" Handle="#FFFFFF33" HandleHovered="#FFFFFF4D" Separator="#2B2B2B"
+		Header="#3C3F41" HeaderHovered="#45494A" TabActive="#4E5254"
+		Popup="#3C3F41" PopupBorder="#515151" Shadow="#00000080"
+		Tooltip="#4B4D4D" TooltipText="#BBBBBB" Switch="#4A88C7"
+		Success="#59A869" Warning="#D9A343" Danger="#DB5860" Link="#589DF6" Code="#A9B7C6"/>
+	<Metrics FontSize="13" CornerRadius="3" BorderWidth="1" ControlHeight="24" PaddingX="8" PaddingY="3"
+		Spacing="4" ScrollbarSize="10" RowHeight="21" Indent="18" SplitterSize="1" PopupRadius="3"/>
+	<!-- the colors of SQL in the editor: keywords and punctuation orange, texts green, numbers blue -->
+	<Syntax Comment="#808080" String="#6A8759" Number="#6897BB" Keyword="#CC7832" Type="#CC7832"
+		Function="#FFC66D" Punctuation="#CC7832" Directive="#BBB529" Tag="#E8BF6A" Attribute="#BABABA"/>
+
+	<!-- trees, lists and tables: a plain blue bar, no pill -->
+	<Style Part="Indicator" Background="#2F65CA" CornerRadius="0"/>
+	<Style Widget="TreeView" Part="Item" State="Selected" Background="#2F65CA" Foreground="#FFFFFF" CornerRadius="0"/>
+	<Style Widget="ListView" Part="Item" State="Selected" Background="#2F65CA" Foreground="#FFFFFF" CornerRadius="0"/>
+	<!-- the editor: charcoal, its text a cold grey -->
+	<Style Widget="TextEditor" Input="#2B2B2B" Text="#A9B7C6" Selection="#214283" CornerRadius="0" BorderWidth="0"/>
+	<!-- tables: the header of the panels, thin lines -->
+	<Style Widget="Table" Input="#2B2B2B" Panel="#2B2B2B" Header="#3C3F41" CornerRadius="0"/>
+	<!-- tabs: square, the active one lighter with a blue line under it -->
+	<Style Widget="TabView" Part="Header" Background="#3C3F41"/>
+	<Style Widget="TabView" Part="Tab" CornerRadius="0"/>
+	<Style Widget="TabView" Part="Tab" State="Selected" Background="#4E5254" Foreground="#FFFFFF"/>
+	<Style Widget="TabView" Part="Indicator" Background="#4A88C7" CornerRadius="0"/>
+	<!-- buttons: grey and square; flat ones only light up under the pointer -->
+	<Style Widget="Button" CornerRadius="3"/>
+	<Style Widget="Button" State="Flat" Background="None" BorderColor="None"/>
+	<Style Widget="Button" State="Flat Hovered" Background="#4C5052"/>
+	<Style Widget="Button" State="Flat Pressed" Background="#5C6164"/>
+	<Style Widget="Button" Class="stripe-on" State="Flat" Background="#2D2F30"/>
+	<Style Widget="ComboBox" CornerRadius="3"/>
+	<Style Part="ScrollThumb" Background="#FFFFFF26" CornerRadius="0"/>
+	<Style Part="Tooltip" CornerRadius="0"/>
+</Theme>

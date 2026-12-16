@@ -109,6 +109,27 @@ void selftest_run(const char* name) {
 		Rwindow_inject_mouse_button(g_window, R_MOUSE_LEFT, R_FALSE);
 		pump(0.2);
 		fprintf(stderr, "[selftest] %s\n", Rlabel_get_text(Rwidget_find(g_window, "color_status")));
+	} else if (strcmp(name, "ide") == 0 || strcmp(name, "idem") == 0) {
+		/* the caret in each statement of the console, then Run: the status line says what came back.
+		 * ide: the classic page; idem: the modern one (the same C, other names) */
+		static const int lines[] = { 2, 7, 9, 11 };
+		int modern = strcmp(name, "idem") == 0, i;
+		char widget[32];
+		Rid editor;
+		nav_go(modern ? "custom.idemodern" : "custom.ideclassic");
+		pump(0.5);
+		snprintf(widget, sizeof(widget), "%s_editor", name);
+		editor = Rwidget_find(g_window, widget);
+		for (i = 0; i < (int)(sizeof(lines) / sizeof(lines[0])); i++) {
+			char status[32], rows[32];
+			Rtext_editor_set_cursor(editor, lines[i], 4);
+			Raction_fire(modern ? "idem.run" : "ide.run", editor);
+			pump(0.1);
+			snprintf(status, sizeof(status), "%s_status", name);
+			snprintf(rows, sizeof(rows), "%s_rows", name);
+			fprintf(stderr, "[selftest] line %d: %s | %s\n", lines[i] + 1, Rlabel_get_text(Rwidget_find(g_window, status)),
+				Rlabel_get_text(Rwidget_find(g_window, rows)));
+		}
 	} else if (strcmp(name, "listdrag") == 0 || strcmp(name, "tabledrag") == 0) {
 		int list = strcmp(name, "listdrag") == 0;
 		float row = Rtheme_get_metric(R_METRIC_ROW_HEIGHT), top;

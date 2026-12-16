@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Page Name="page.custom.ideclassic" Kind="Custom" Title="Classic IDE" Subtitle="A database IDE in the dark look of the 2010s, made only of Raven's widgets under a theme of its own (src/themes/ide_classic.xml): toolbar, a database explorer, SQL tabs, a results grid, tool window buttons and a status bar. Double click a table in the explorer, or put the caret in a statement and press Execute (src/ide.c).">
+	<Border Theme="../themes/ide_classic.xml" Background="#3C3F41" BorderColor="#232525" BorderWidth="1" CornerRadius="0" Padding="0" Clip="true" Height="680">
+		<VBox Spacing="0">
+
+			<!-- the main toolbar -->
+			<HBox Spacing="2" Slot.Padding="6,3,6,3">
+				<Button Metric.PaddingX="0" Metric.PaddingY="0" Name="ide_run" Style="Flat" Tooltip="Execute the statement under the caret" OnClicked="ide.run" Width="26" Height="24"><Image Source="../icons/ide/run.svg" Width="16" Height="16" Slot.HAlign="Center" Slot.VAlign="Center"/></Button>
+				<Button Metric.PaddingX="0" Metric.PaddingY="0" Style="Flat" Tooltip="Cancel the running statement" Enabled="false" Width="26" Height="24"><Image Source="../icons/ide/stop.svg" Width="16" Height="16" Slot.HAlign="Center" Slot.VAlign="Center" Opacity="0.45"/></Button>
+				<Separator Orientation="Vertical" Slot.Padding="4,3,4,3"/>
+				<ComboBox Name="ide_tx" Items="Tx: Auto|Tx: Manual" Selected="0" Width="104" OnChanged="ide.tx"/>
+				<Button Metric.PaddingX="0" Metric.PaddingY="0" Name="ide_commit" Style="Flat" Tooltip="Commit" Enabled="false" OnClicked="ide.commit" Width="26" Height="24"><Image Source="../icons/ide/commit.svg" Width="16" Height="16" Slot.HAlign="Center" Slot.VAlign="Center"/></Button>
+				<Button Metric.PaddingX="0" Metric.PaddingY="0" Name="ide_rollback" Style="Flat" Tooltip="Rollback" Enabled="false" OnClicked="ide.rollback" Width="26" Height="24"><Image Source="../icons/ide/rollback.svg" Width="16" Height="16" Slot.HAlign="Center" Slot.VAlign="Center"/></Button>
+				<Separator Orientation="Vertical" Slot.Padding="4,3,4,3"/>
+				<Label Text="Playground" Opacity="0.75" Slot.VAlign="Center"/>
+				<Spacer Slot.Fill="1"/>
+				<ComboBox Name="ide_schema" Items="shop.public|shop.audit|postgres.public" Selected="0" Width="150" Tooltip="Schema the console runs in"/>
+				<ComboBox Items="postgres@localhost|mysql@staging" Selected="0" Width="164" Tooltip="Data source"/>
+			</HBox>
+			<Separator/>
+
+			<HBox Spacing="0" Slot.Fill="1">
+				<!-- the stripe of the tool windows on the left -->
+				<VBox Spacing="2" Width="28" Slot.Padding="2,4,2,4">
+					<Button Metric.PaddingX="0" Metric.PaddingY="0" Name="ide_stripe_db" Style="Flat" Class="stripe-on" Tooltip="Database" OnClicked="ide.stripe.db" Width="24" Height="26"><Image Source="../icons/ide/datasource.svg" Width="16" Height="16" Slot.HAlign="Center" Slot.VAlign="Center"/></Button>
+					<Button Metric.PaddingX="0" Metric.PaddingY="0" Style="Flat" Tooltip="Files" OnClicked="ide.stripe.files" Width="24" Height="26"><Image Source="../icons/ide/folder.svg" Width="16" Height="16" Slot.HAlign="Center" Slot.VAlign="Center"/></Button>
+					<Button Metric.PaddingX="0" Metric.PaddingY="0" Style="Flat" Tooltip="Structure" OnClicked="ide.stripe.structure" Width="24" Height="26"><Image Source="../icons/ide/index.svg" Width="16" Height="16" Slot.HAlign="Center" Slot.VAlign="Center"/></Button>
+				</VBox>
+				<Separator Orientation="Vertical"/>
+
+				<Splitter Slot.Fill="1" MinPaneSize="150">
+					<!-- the Database tool window -->
+					<VBox Name="ide_dbpane" Spacing="0" Slot.Fill="0.27">
+						<HBox Spacing="1" Slot.Padding="8,2,4,2">
+							<Label Text="Database" TextSize="12" Slot.VAlign="Center" Slot.Fill="1"/>
+							<Button Metric.PaddingX="0" Metric.PaddingY="0" Style="Flat" Tooltip="New data source" OnClicked="ide.stub" Width="22" Height="22"><Image Source="../icons/ide/plus.svg" Width="14" Height="14" Slot.HAlign="Center" Slot.VAlign="Center"/></Button>
+							<Button Metric.PaddingX="0" Metric.PaddingY="0" Style="Flat" Tooltip="Refresh" OnClicked="ide.refresh" Width="22" Height="22"><Image Source="../icons/ide/refresh.svg" Width="14" Height="14" Slot.HAlign="Center" Slot.VAlign="Center"/></Button>
+							<Button Metric.PaddingX="0" Metric.PaddingY="0" Style="Flat" Tooltip="Filter" OnClicked="ide.stub" Width="22" Height="22"><Image Source="../icons/ide/filter.svg" Width="14" Height="14" Slot.HAlign="Center" Slot.VAlign="Center"/></Button>
+							<Button Metric.PaddingX="0" Metric.PaddingY="0" Style="Flat" Tooltip="Collapse all" OnClicked="ide.collapse" Width="22" Height="22"><Image Source="../icons/ide/collapse.svg" Width="14" Height="14" Slot.HAlign="Center" Slot.VAlign="Center"/></Button>
+							<Button Metric.PaddingX="0" Metric.PaddingY="0" Style="Flat" Tooltip="Options" OnClicked="ide.stub" Width="22" Height="22"><Image Source="../icons/ide/gear.svg" Width="14" Height="14" Slot.HAlign="Center" Slot.VAlign="Center"/></Button>
+						</HBox>
+						<Separator/>
+						<TreeView Name="ide_tree" Slot.Fill="1" Color.Input="#3C3F41"/>
+					</VBox>
+
+					<Splitter Orientation="Vertical" Slot.Fill="0.73" MinPaneSize="120">
+						<!-- the editors -->
+						<TabView Name="ide_tabs" Documents="true" Slot.Fill="0.5">
+							<TextEditor Name="ide_editor" Slot.Title="console [shop]" Language="SQL" LineNumbers="true" TextSize="13"><![CDATA[-- Orders of the week, with who placed them
+SELECT o.id, c.name, o.status, o.total, o.ordered_at
+FROM orders o
+         JOIN customers c ON c.id = o.customer_id
+WHERE o.ordered_at > now() - INTERVAL '7 days'
+ORDER BY o.ordered_at DESC;
+
+SELECT * FROM products WHERE stock < 20;
+
+SELECT id, name, country FROM customers LIMIT 5;
+
+UPDATE products SET stock = stock + 10 WHERE id = 3;
+]]></TextEditor>
+							<TextEditor Name="ide_editor2" Slot.Title="monthly_report.sql" Language="SQL" LineNumbers="true" TextSize="13"><![CDATA[/* Revenue per month and country */
+SELECT date_trunc('month', o.ordered_at) AS month,
+       c.country,
+       count(*)                          AS orders,
+       sum(o.total)                      AS revenue
+FROM orders o
+         JOIN customers c ON c.id = o.customer_id
+WHERE o.status <> 'cancelled'
+GROUP BY 1, 2
+ORDER BY 1 DESC, revenue DESC;
+]]></TextEditor>
+						</TabView>
+
+						<!-- the Services tool window: the output and the results -->
+						<VBox Spacing="0" Slot.Fill="0.5">
+							<HBox Spacing="1" Slot.Padding="8,2,4,2">
+								<Label Text="Services" TextSize="12" Slot.VAlign="Center" Slot.Fill="1"/>
+								<Button Metric.PaddingX="0" Metric.PaddingY="0" Style="Flat" Tooltip="Hide" OnClicked="ide.stub" Width="22" Height="22"><Image Source="../icons/ide/minus.svg" Width="14" Height="14" Slot.HAlign="Center" Slot.VAlign="Center"/></Button>
+							</HBox>
+							<Separator/>
+							<TabView Name="ide_bottom" Slot.Fill="1">
+								<VBox Name="ide_result_page" Spacing="0" Slot.Title="Result">
+									<!-- the toolbar of the grid -->
+									<HBox Spacing="1" Slot.Padding="4,2,6,2">
+										<Button Metric.PaddingX="0" Metric.PaddingY="0" Style="Flat" Tooltip="First page" OnClicked="ide.stub" Width="22" Height="22"><Image Source="../icons/ide/first.svg" Width="12" Height="12" Slot.HAlign="Center" Slot.VAlign="Center"/></Button>
+										<Button Metric.PaddingX="0" Metric.PaddingY="0" Style="Flat" Tooltip="Previous page" OnClicked="ide.stub" Width="22" Height="22"><Image Source="../icons/ide/prev.svg" Width="12" Height="12" Slot.HAlign="Center" Slot.VAlign="Center"/></Button>
+										<Label Name="ide_rows" Text="0 rows" TextSize="12" Slot.VAlign="Center" Slot.Padding="6,0,6,0"/>
+										<Button Metric.PaddingX="0" Metric.PaddingY="0" Style="Flat" Tooltip="Next page" OnClicked="ide.stub" Width="22" Height="22"><Image Source="../icons/ide/next.svg" Width="12" Height="12" Slot.HAlign="Center" Slot.VAlign="Center"/></Button>
+										<Button Metric.PaddingX="0" Metric.PaddingY="0" Style="Flat" Tooltip="Last page" OnClicked="ide.stub" Width="22" Height="22"><Image Source="../icons/ide/last.svg" Width="12" Height="12" Slot.HAlign="Center" Slot.VAlign="Center"/></Button>
+										<Separator Orientation="Vertical" Slot.Padding="4,3,4,3"/>
+										<Button Metric.PaddingX="0" Metric.PaddingY="0" Style="Flat" Tooltip="Reload the page" OnClicked="ide.run.again" Width="22" Height="22"><Image Source="../icons/ide/refresh.svg" Width="14" Height="14" Slot.HAlign="Center" Slot.VAlign="Center"/></Button>
+										<Button Metric.PaddingX="0" Metric.PaddingY="0" Style="Flat" Tooltip="Add a row" OnClicked="ide.row.add" Width="22" Height="22"><Image Source="../icons/ide/plus.svg" Width="14" Height="14" Slot.HAlign="Center" Slot.VAlign="Center"/></Button>
+										<Button Metric.PaddingX="0" Metric.PaddingY="0" Style="Flat" Tooltip="Delete the selected row" OnClicked="ide.row.delete" Width="22" Height="22"><Image Source="../icons/ide/minus.svg" Width="14" Height="14" Slot.HAlign="Center" Slot.VAlign="Center"/></Button>
+										<Spacer Slot.Fill="1"/>
+										<ComboBox Items="CSV|TSV|JSON|SQL Inserts|Markdown" Selected="0" Width="112" Tooltip="Format used to copy and export rows"/>
+										<Button Metric.PaddingX="0" Metric.PaddingY="0" Style="Flat" Tooltip="Export data" OnClicked="ide.stub" Width="22" Height="22"><Image Source="../icons/ide/export.svg" Width="14" Height="14" Slot.HAlign="Center" Slot.VAlign="Center"/></Button>
+									</HBox>
+									<Separator/>
+									<Table Name="ide_grid" Slot.Fill="1"/>
+								</VBox>
+								<TextEditor Name="ide_log" Slot.Title="Output" ReadOnly="true" TextSize="12"/>
+							</TabView>
+						</VBox>
+					</Splitter>
+				</Splitter>
+			</HBox>
+
+			<!-- the buttons of the tool windows at the bottom, then the status bar -->
+			<Separator/>
+			<HBox Spacing="2" Slot.Padding="32,1,6,1">
+				<Button Name="ide_btn_result" Style="Flat" Text="Services" Class="stripe-on" OnClicked="ide.show.result" Height="22"/>
+				<Button Name="ide_btn_output" Style="Flat" Text="Output" OnClicked="ide.show.output" Height="22"/>
+				<Button Style="Flat" Text="Database Changes" OnClicked="ide.stub" Height="22"/>
+				<Button Style="Flat" Text="TODO" OnClicked="ide.stub" Height="22"/>
+				<Button Style="Flat" Text="Terminal" OnClicked="ide.stub" Height="22"/>
+			</HBox>
+			<Separator/>
+			<HBox Spacing="14" Slot.Padding="10,3,10,3">
+				<Label Name="ide_status" Text="Connected to postgres@localhost" TextSize="12" Opacity="0.85" Slot.Fill="1"/>
+				<Label Name="ide_caret" Text="1:1" TextSize="12" Opacity="0.85"/>
+				<Label Text="LF" TextSize="12" Opacity="0.85"/>
+				<Label Text="UTF-8" TextSize="12" Opacity="0.85"/>
+				<Label Text="4 spaces" TextSize="12" Opacity="0.85"/>
+				<Label Name="ide_tx_status" Text="Tx: Auto" TextSize="12" Opacity="0.85"/>
+			</HBox>
+		</VBox>
+	</Border>
+</Page>

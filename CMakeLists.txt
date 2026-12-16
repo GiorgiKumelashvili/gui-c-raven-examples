@@ -26,6 +26,7 @@ set(APP_SOURCES
 	src/main.c
 	src/nav.c
 	src/demos.c
+	src/ide.c
 	src/popover.c
 	src/datatable.c
 	src/segmented.c

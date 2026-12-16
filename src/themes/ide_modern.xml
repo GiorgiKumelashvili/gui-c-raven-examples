@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  The dark look of the IDEs of the 2020s: the editor and the tool windows are
+  rounded islands on a darker ground, with gaps instead of lines; outlined
+  icons, a blue accent, rounder and roomier controls. Worn only by the frame of
+  the custom.idemodern page (Theme= on its Border).
+-->
+<Theme Name="IdeModern" Look="RavenDark" Motion="Smooth" Material="Solid" Accent="#3574F0">
+	<Colors Window="#191A1C" Panel="#1E1F22" Border="#191A1C"
+		Text="#DFE1E5" TextDisabled="#6F737A" TextPlaceholder="#6F737A"
+		Accent="#3574F0" AccentHovered="#4682FA" AccentPressed="#2E5FD3" AccentText="#FFFFFF"
+		Control="#2B2D30" ControlHovered="#393B40" ControlPressed="#43454A" ControlBorder="#43454A"
+		Input="#1E1F22" Focus="#3574F0" Selection="#214283" RowHovered="#FFFFFF0D"
+		Track="#393B40" Handle="#FFFFFF26" HandleHovered="#FFFFFF40" Separator="#191A1C"
+		Header="#1E1F22" HeaderHovered="#2B2D30" TabActive="#1E1F22"
+		Popup="#2B2D30" PopupBorder="#43454A" Shadow="#00000099"
+		Tooltip="#2B2D30" TooltipText="#DFE1E5" Switch="#3574F0"
+		Success="#57965C" Warning="#E5C07B" Danger="#DB5C5C" Link="#548AF7" Code="#BCBEC4"/>
+	<!-- the splitters are the gaps between the islands -->
+	<Metrics FontSize="13" CornerRadius="6" BorderWidth="1" ControlHeight="28" PaddingX="10" PaddingY="4"
+		Spacing="6" ScrollbarSize="8" RowHeight="24" Indent="18" SplitterSize="6" PopupRadius="8"/>
+	<Syntax Comment="#7A7E85" String="#6AAB73" Number="#2AACB8" Keyword="#CF8E6D" Type="#CF8E6D"
+		Function="#56A8F5" Punctuation="#BCBEC4" Directive="#B3AE60" Tag="#D5B778" Attribute="#BABABA"/>
+
+	<!-- trees and lists: a rounded bar of muted blue -->
+	<Style Part="Indicator" Background="#2E436E" CornerRadius="5"/>
+	<Style Widget="TreeView" Part="Item" State="Selected" Background="#2E436E" Foreground="#FFFFFF" CornerRadius="5"/>
+	<Style Widget="ListView" Part="Item" State="Selected" Background="#2E436E" Foreground="#FFFFFF" CornerRadius="5"/>
+	<Style Widget="TextEditor" Input="#1E1F22" Text="#BCBEC4" Selection="#214283" CornerRadius="0" BorderWidth="0"/>
+	<Style Widget="Table" Input="#1E1F22" Panel="#1E1F22" Header="#1E1F22" CornerRadius="0"/>
+	<!-- tabs: no fill, the active one white with a line of the accent -->
+	<Style Widget="TabView" Part="Header" Background="#1E1F22"/>
+	<Style Widget="TabView" Part="Tab" Background="None" Foreground="#9DA0A8" CornerRadius="0"/>
+	<Style Widget="TabView" Part="Tab" State="Hovered" Background="#2B2D30"/>
+	<Style Widget="TabView" Part="Tab" State="Selected" Background="None" Foreground="#FFFFFF"/>
+	<Style Widget="TabView" Part="Indicator" Background="#3574F0" CornerRadius="1"/>
+	<!-- buttons: rounder; flat ones show a soft square under the pointer -->
+	<Style Widget="Button" CornerRadius="6"/>
+	<Style Widget="Button" State="Flat" Background="None" BorderColor="None"/>
+	<Style Widget="Button" State="Flat Hovered" Background="#393B40"/>
+	<Style Widget="Button" State="Flat Pressed" Background="#43454A"/>
+	<!-- the tool window that is open: its button stays lit -->
+	<Style Widget="Button" Class="stripe-on" State="Flat" Background="#43454A"/>
+	<Style Widget="ComboBox" CornerRadius="6" Control="#2B2D30" ControlBorder="#43454A"/>
+	<!-- the widgets of the main toolbar: no frame until the pointer is over them -->
+	<Style Widget="ComboBox" Class="toolbar" Control="#191A1C" ControlBorder="#191A1C" ControlHovered="#2B2D30"/>
+	<Style Part="ScrollThumb" Background="#FFFFFF26" CornerRadius="4"/>
+	<Style Part="Tooltip" CornerRadius="6"/>
+</Theme>

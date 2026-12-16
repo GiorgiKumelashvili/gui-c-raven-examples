@@ -57,6 +57,7 @@ static const NavEntry k_custom[] = {
 	{ "custom.virtual", "Virtual list (1M rows)" }, { "custom.canvas", "Canvas" },
 	{ "custom.accordion", "Accordion" }, { "custom.http", "Simple HTTP" },
 	{ "custom.scrollspeed", "Scroll speeds" }, { "custom.multiwindow", "Windows & shared state" },
+	{ "custom.ideclassic", "Classic IDE" }, { "custom.idemodern", "Modern IDE" },
 };
 
 static const NavSection k_sections[] = {

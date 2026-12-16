@@ -390,6 +390,7 @@ static void on_frame(double delta, void* user_data) {
 	(void)user_data;
 	noanim_frame();
 	reorder_frame();
+	ide_frame();
 	input_fix_frame();
 	if (g_attention_at > 0.0 && Rget_time() >= g_attention_at) {
 		g_attention_at = 0.0;

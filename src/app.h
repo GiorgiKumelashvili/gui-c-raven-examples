@@ -91,6 +91,11 @@ void canvas_demo_register(void);
 void http_init(void);
 void http_bind_widgets(void);
 
+/* ide.c: the classic IDE page (SQL editor, database explorer, results grid) */
+void ide_init(void);
+void ide_bind_widgets(void);
+void ide_frame(void);
+
 /* roundlist.c: <RoundList>, rows with rounded corners (the omni bar) */
 typedef void (*RoundListCallback)(Rid list, int index, void* user_data);
 void roundlist_register(void);

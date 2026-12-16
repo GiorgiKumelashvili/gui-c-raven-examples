@@ -184,6 +184,8 @@
 						<Include Source="pages/custom.segmented.xml"/>
 						<Include Source="pages/custom.popover.xml"/>
 						<Include Source="pages/custom.fileinput.xml"/>
+						<Include Source="pages/custom.ideclassic.xml"/>
+						<Include Source="pages/custom.idemodern.xml"/>
 					</Switcher>
 				</VBox>
 			</Splitter>
