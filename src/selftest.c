@@ -89,6 +89,26 @@ void selftest_run(const char* name) {
 		pump(0.3);
 		if (getenv("APP_TEST_HOLD")) return; /* the shot shows the drag */
 		Rwindow_inject_mouse_button(g_window, R_MOUSE_LEFT, R_FALSE);
+	} else if (strcmp(name, "colordrag") == 0) {
+		Rid picker;
+		int i;
+		nav_go("input.color");
+		pump(0.5);
+		picker = find_type(Rwidget_find(g_window, "page.input.color"), R_WIDGET_COLOR_PICKER);
+		Rwidget_get_rect(picker, &x, &y, &w, &h);
+		/* press in the square and sweep across it */
+		Rwindow_inject_mouse_move(g_window, x + 30, y + 30);
+		pump(0.05);
+		Rwindow_inject_mouse_button(g_window, R_MOUSE_LEFT, R_TRUE);
+		for (i = 0; i < 20; i++) {
+			Rwindow_inject_mouse_move(g_window, x + 30 + i * 8, y + 30 + i * 5);
+			pump(0.02);
+		}
+		pump(0.2);
+		if (getenv("APP_TEST_HOLD")) return; /* the shot shows the drag */
+		Rwindow_inject_mouse_button(g_window, R_MOUSE_LEFT, R_FALSE);
+		pump(0.2);
+		fprintf(stderr, "[selftest] %s\n", Rlabel_get_text(Rwidget_find(g_window, "color_status")));
 	} else if (strcmp(name, "listdrag") == 0 || strcmp(name, "tabledrag") == 0) {
 		int list = strcmp(name, "listdrag") == 0;
 		float row = Rtheme_get_metric(R_METRIC_ROW_HEIGHT), top;

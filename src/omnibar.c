@@ -29,6 +29,7 @@ static const OmniItem k_commands[] = {
 	{ "Theme: Raven Light", "Command", NULL, "theme:RavenLight" },
 	{ "Theme: Windows 11 Light", "Command", NULL, "theme:WindowsLight" },
 	{ "Toggle dark / light", "Command", NULL, "theme.toggle" },
+	{ "Toggle animations", "Command", NULL, "anim.toggle" },
 	{ "Toggle sidebar", "Command", NULL, "toggle:sidebar" },
 	{ "Go back", "Command", NULL, "nav.back" },
 	{ "Go forward", "Command", NULL, "nav.forward" },

@@ -60,6 +60,7 @@
 						<MenuItem Text="GNOME Light" OnClicked="theme:GnomeLight"/>
 					</Menu>
 					<MenuItem Text="Toggle Dark / Light" Shortcut="Super+Shift+L" OnClicked="theme.toggle"/>
+					<MenuItem Name="anim_item" Text="Animations" Checkable="true" Checked="true" OnClicked="anim.toggle"/>
 					<Separator/>
 					<MenuItem Text="Toggle Sidebar" Shortcut="Super+Alt+S" OnClicked="toggle:sidebar"/>
 				</Menu>
@@ -99,8 +100,11 @@
 						<!-- a light hover on the rows, the same in dark and light looks -->
 						<TreeView Name="nav" Slot.Fill="1" Slot.Padding="6,0,6,0" Color.RowHovered="#8E8E9324"/>
 						<Separator/>
-						<HBox Spacing="6" Slot.Padding="12,2,12,10">
+						<HBox Spacing="6" Slot.Padding="12,2,12,0">
 							<Label Text="Raven native  /  custom" TextSize="11" Opacity="0.5" Slot.Fill="1" Slot.VAlign="Center"/>
+						</HBox>
+						<HBox Spacing="6" Slot.Padding="12,0,12,10">
+							<Button Name="anim_button" Text="Animations: on" Style="Flat" OnClicked="anim.toggle" Tooltip="Turns every animation of the app off or on" Slot.Fill="1"/>
 							<Button Text="Light / Dark" Style="Flat" OnClicked="theme.toggle" Tooltip="Toggles the dark and light variant of the look"/>
 						</HBox>
 					</VBox>

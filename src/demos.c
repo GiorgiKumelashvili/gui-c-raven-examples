@@ -171,6 +171,23 @@ static int g_progress_running;
  * turned off while such a widget is used and its popup is open ---- */
 static int g_noanim;
 static int g_noanim_quiet_frames;
+/* the global switch (View > Animations): wins over the per-widget one above */
+static int g_anim_off;
+
+static void anim_show(void) {
+	Rid item = W("anim_item"), button = W("anim_button");
+	if (item != R_INVALID_ID) Rmenu_item_set_checked(item, !g_anim_off);
+	if (button != R_INVALID_ID) Rbutton_set_text(button, g_anim_off ? "Animations: off" : "Animations: on");
+}
+
+static void on_anim_toggle(Rid sender, const char* action, void* user_data) {
+	(void)sender;
+	(void)action;
+	(void)user_data;
+	g_anim_off = !g_anim_off;
+	Rset_animations_enabled(!g_anim_off);
+	anim_show();
+}
 
 static int noanim_hook(const REvent* event) {
 	Rid widget;
@@ -192,7 +209,7 @@ static void noanim_frame(void) {
 	if (Rwindow_has_popup(g_window) || Rwindow_is_mouse_button_down(g_window, R_MOUSE_LEFT)) g_noanim_quiet_frames = 0;
 	else if (++g_noanim_quiet_frames > 3) {
 		g_noanim = 0;
-		Rset_animations_enabled(R_TRUE);
+		Rset_animations_enabled(!g_anim_off);
 	}
 }
 
@@ -956,6 +973,11 @@ void demos_init(void) {
 	app_add_event_hook(input_fix_hook);
 	app_add_event_hook(dock_resize_hook);
 	app_add_event_hook(noanim_hook);
+	Raction_bind("anim.toggle", on_anim_toggle, NULL);
+	if (getenv("APP_NO_ANIM")) {
+		g_anim_off = 1;
+		Rset_animations_enabled(R_FALSE);
+	}
 	app_add_event_hook(history_hook);
 	Raction_set_default_handler(on_any, NULL);
 	Rset_frame_callback(on_frame, NULL);
@@ -969,6 +991,8 @@ void demos_init(void) {
 
 /* After the window is built, and again after each live reload. */
 void demos_bind_widgets(void) {
+	/* a reload rebuilds the menu and the button: show the switch again */
+	anim_show();
 	Rid area = W("ctx_area");
 	if (area != R_INVALID_ID) Rwidget_set_context_menu(area, g_raven_menu);
 	area = W("ctx_area_compare");
